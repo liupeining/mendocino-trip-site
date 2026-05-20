@@ -1,0 +1,4 @@
+.DS_Store
+skill-staging/
+__pycache__/
+*.pyc

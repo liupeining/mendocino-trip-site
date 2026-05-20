@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mendocino Coast 与 Ukiah 行程中文版</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f3ede4;
+        --card: rgba(255, 251, 246, 0.84);
+        --text: #1f1a16;
+        --muted: #6b645c;
+        --border: rgba(113, 97, 80, 0.18);
+        --accent: #8d5938;
+        --ok: #456a5a;
+        --warn: #b17a2a;
+        --danger: #a14d46;
+        --pine: #294a4b;
+        --mist: #d7e2e0;
+        --shadow: 0 24px 60px rgba(49, 35, 24, 0.14);
+        --radius-xl: 28px;
+        --radius-lg: 22px;
+        --radius-md: 16px;
+        --radius-sm: 12px;
+        --max: 1240px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0) 42%),
+          linear-gradient(180deg, #f7f2eb 0%, #f1eadf 45%, #ece4d7 100%);
+        line-height: 1.6;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06)),
+          linear-gradient(120deg, rgba(141, 89, 56, 0.04), transparent 36%),
+          linear-gradient(240deg, rgba(41, 74, 75, 0.045), transparent 38%);
+        mix-blend-mode: multiply;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+      }
+
+      .shell {
+        position: relative;
+        z-index: 1;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(18px);
+        background: rgba(247, 242, 235, 0.72);
+        border-bottom: 1px solid rgba(93, 73, 54, 0.1);
+      }
+
+      .topbar-inner {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0.9rem 1.3rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .brand {
+        font-size: 0.86rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 800;
+      }
+
+      .topnav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        align-items: center;
+        justify-content: flex-end;
+      }
+
+      .topnav a,
+      .topnav button {
+        border: 0;
+        background: rgba(255, 255, 255, 0.6);
+        color: var(--text);
+        text-decoration: none;
+        border-radius: 999px;
+        padding: 0.7rem 0.95rem;
+        font: inherit;
+        font-size: 0.88rem;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: inset 0 0 0 1px rgba(76, 62, 48, 0.08);
+      }
+
+      .topnav .lang-link.is-active {
+        background: var(--text);
+        color: #f8f4ef;
+        box-shadow: none;
+      }
+
+      .hero-wrap {
+        padding: 1.25rem 1.1rem 0;
+      }
+
+      .hero {
+        max-width: var(--max);
+        margin: 0 auto;
+        border-radius: 34px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        background:
+          linear-gradient(125deg, rgba(14, 23, 28, 0.78), rgba(14, 23, 28, 0.35)),
+          url("https://images.squarespace-cdn.com/content/v1/627ed0e5a22a9f195e6a3b09/1654631650248-XQW9HVTK7G3Z01P739KR/Mendocino_Headlands_IMG_2130.jpg")
+            center/cover;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(320px, 0.75fr);
+        min-height: 720px;
+      }
+
+      .hero-copy {
+        padding: 4.2rem 3rem 3rem;
+        color: #f8f4ef;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.25rem;
+      }
+
+      .eyebrow {
+        margin: 0 0 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        font-size: 0.82rem;
+        color: rgba(255, 244, 236, 0.78);
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(3.4rem, 7vw, 6.4rem);
+        line-height: 0.93;
+        letter-spacing: -0.03em;
+      }
+
+      .hero-subhead {
+        max-width: 42rem;
+        margin: 1rem 0 0;
+        font-size: 1.06rem;
+        color: rgba(255, 247, 240, 0.84);
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.58rem 0.9rem;
+        border-radius: 999px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: #fff3ea;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        padding-top: 0.45rem;
+      }
+
+      .button,
+      .button-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 50px;
+        padding: 0.9rem 1.2rem;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 0.92rem;
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .button:hover,
+      .button-secondary:hover,
+      .route-card a:hover,
+      .link-chip:hover,
+      .maps-link:hover {
+        transform: translateY(-1px);
+      }
+
+      .button {
+        background: #fff1e4;
+        color: #402819;
+        box-shadow: 0 14px 30px rgba(12, 10, 8, 0.16);
+      }
+
+      .button-secondary {
+        background: rgba(255, 255, 255, 0.13);
+        color: #f8f4ef;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      .hotel-panel {
+        align-self: stretch;
+        background: linear-gradient(180deg, rgba(255, 250, 245, 0.92), rgba(250, 244, 236, 0.84));
+        backdrop-filter: blur(8px);
+        padding: 2.2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+
+      .hotel-card {
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: var(--radius-xl);
+        padding: 1.6rem;
+        border: 1px solid rgba(92, 72, 54, 0.08);
+        box-shadow: 0 20px 50px rgba(73, 54, 37, 0.12);
+      }
+
+      .hotel-label {
+        margin: 0;
+        font-size: 0.78rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 800;
+      }
+
+      .hotel-name {
+        margin: 0.45rem 0 0.55rem;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2rem;
+        line-height: 1.04;
+      }
+
+      .hotel-card p {
+        margin: 0.35rem 0;
+      }
+
+      .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem;
+        margin-top: 1rem;
+      }
+
+      .meta-box {
+        border-radius: var(--radius-md);
+        background: rgba(247, 241, 234, 0.9);
+        border: 1px solid rgba(97, 79, 62, 0.08);
+        padding: 0.95rem;
+      }
+
+      .meta-box strong {
+        display: block;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+        margin-bottom: 0.32rem;
+      }
+
+      .main-wrap {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 1.5rem 1.1rem 3.4rem;
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        box-shadow: 0 18px 40px rgba(66, 48, 31, 0.08);
+      }
+
+      .summary-card {
+        padding: 1.35rem 1.35rem 1.25rem;
+      }
+
+      .summary-card h2,
+      .summary-card h3,
+      .section-title,
+      .day-head h2,
+      .sidebar-title,
+      .subsection h2 {
+        margin: 0;
+        font-family: "Cormorant Garamond", serif;
+        line-height: 1.04;
+        letter-spacing: -0.02em;
+      }
+
+      .summary-card h2 {
+        font-size: 1.8rem;
+      }
+
+      .summary-card p {
+        margin: 0.7rem 0 0;
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+
+      .stat-line {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 0.95rem;
+      }
+
+      .stat-pill {
+        padding: 0.52rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 800;
+        background: rgba(41, 74, 75, 0.08);
+        color: var(--pine);
+      }
+
+      .story-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.82fr);
+        gap: 1rem;
+        align-items: start;
+        margin-top: 1rem;
+      }
+
+      .section-card {
+        padding: 1.6rem;
+      }
+
+      .section-kicker {
+        margin: 0 0 0.55rem;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+      }
+
+      .section-copy {
+        color: var(--muted);
+        max-width: 48rem;
+        margin-top: 0.5rem;
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .gallery-main,
+      .gallery-stack {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .photo-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius-xl);
+        min-height: 260px;
+        box-shadow: 0 18px 40px rgba(53, 37, 24, 0.12);
+      }
+
+      .photo-card img {
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .photo-card figcaption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 1.1rem 1.2rem 1rem;
+        color: #fff9f3;
+        background: linear-gradient(180deg, rgba(18, 17, 16, 0) 0%, rgba(18, 17, 16, 0.72) 86%);
+        font-size: 0.92rem;
+      }
+
+      .day-card {
+        padding: 1.7rem;
+        margin-top: 1rem;
+      }
+
+      .day-head {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .day-index {
+        display: inline-flex;
+        align-self: flex-start;
+        padding: 0.4rem 0.72rem;
+        border-radius: 999px;
+        background: rgba(141, 89, 56, 0.1);
+        color: var(--accent);
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .day-head h2 {
+        font-size: 2.3rem;
+      }
+
+      .day-head p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .planner-note {
+        margin-top: 1rem;
+        border-radius: var(--radius-md);
+        padding: 1rem 1rem 0.95rem;
+        background: linear-gradient(180deg, rgba(41, 74, 75, 0.08), rgba(41, 74, 75, 0.04));
+        border: 1px solid rgba(41, 74, 75, 0.1);
+      }
+
+      .planner-note strong {
+        display: block;
+        margin-bottom: 0.28rem;
+      }
+
+      .timeline {
+        position: relative;
+        margin-top: 1.4rem;
+        padding-left: 1.35rem;
+        display: grid;
+        gap: 1rem;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 0.22rem;
+        top: 0.35rem;
+        bottom: 0.35rem;
+        width: 2px;
+        background: linear-gradient(180deg, rgba(141, 89, 56, 0.42), rgba(41, 74, 75, 0.2));
+      }
+
+      .stop-card {
+        position: relative;
+        padding: 1.1rem 1.15rem 1.05rem;
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(96, 79, 61, 0.08);
+      }
+
+      .stop-card::before {
+        content: "";
+        position: absolute;
+        left: -1.32rem;
+        top: 1.15rem;
+        width: 0.78rem;
+        height: 0.78rem;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 5px rgba(141, 89, 56, 0.12);
+      }
+
+      .stop-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+      }
+
+      .time {
+        font-size: 0.82rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 800;
+      }
+
+      .stop-title {
+        margin: 0.35rem 0 0;
+        font-size: 1.15rem;
+      }
+
+      .stop-copy {
+        margin: 0.45rem 0 0;
+        color: var(--muted);
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.85rem;
+      }
+
+      .tag {
+        border-radius: 999px;
+        padding: 0.42rem 0.66rem;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: rgba(41, 74, 75, 0.08);
+        color: var(--pine);
+      }
+
+      .tag.warn {
+        background: rgba(177, 122, 42, 0.12);
+        color: var(--warn);
+      }
+
+      .tag.danger {
+        background: rgba(161, 77, 70, 0.11);
+        color: var(--danger);
+      }
+
+      .tag.ok {
+        background: rgba(69, 106, 90, 0.12);
+        color: var(--ok);
+      }
+
+      .actions-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 0.95rem;
+      }
+
+      .link-chip,
+      .maps-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.7rem 0.92rem;
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: var(--text);
+        background: rgba(249, 244, 237, 0.88);
+        border: 1px solid rgba(99, 79, 57, 0.1);
+      }
+
+      .subtle-line {
+        margin-top: 0.75rem;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .option-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1.25rem;
+      }
+
+      .option-card {
+        padding: 1.15rem;
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(99, 79, 57, 0.08);
+      }
+
+      .option-card h3 {
+        margin: 0;
+        font-size: 1.2rem;
+      }
+
+      .option-card p {
+        margin: 0.55rem 0 0;
+        color: var(--muted);
+      }
+
+      .sidebar-stack {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .sidebar-card {
+        padding: 1.4rem;
+      }
+
+      .sidebar-title {
+        font-size: 2rem;
+      }
+
+      .route-cards {
+        display: grid;
+        gap: 0.8rem;
+        margin-top: 1rem;
+      }
+
+      .route-card {
+        border-radius: var(--radius-lg);
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.74);
+        border: 1px solid rgba(96, 78, 61, 0.08);
+      }
+
+      .route-card h3 {
+        margin: 0;
+        font-size: 1rem;
+      }
+
+      .route-card p {
+        margin: 0.4rem 0 0;
+        color: var(--muted);
+        font-size: 0.91rem;
+      }
+
+      .route-card a {
+        display: inline-flex;
+        margin-top: 0.75rem;
+        text-decoration: none;
+        color: var(--pine);
+        font-weight: 800;
+      }
+
+      .map-art {
+        position: relative;
+        min-height: 230px;
+        margin-top: 1rem;
+        border-radius: 24px;
+        background:
+          linear-gradient(180deg, rgba(215, 226, 224, 0.65), rgba(247, 241, 234, 0.84)),
+          radial-gradient(circle at 30% 38%, rgba(41, 74, 75, 0.12), transparent 20%),
+          radial-gradient(circle at 78% 22%, rgba(141, 89, 56, 0.12), transparent 18%);
+        overflow: hidden;
+        border: 1px solid rgba(84, 72, 61, 0.08);
+      }
+
+      .map-art::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(255, 255, 255, 0.38) 0, rgba(255, 255, 255, 0) 14%),
+          linear-gradient(135deg, rgba(41, 74, 75, 0.08) 0, rgba(41, 74, 75, 0) 44%);
+      }
+
+      .map-path {
+        position: absolute;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(141, 89, 56, 0.68), rgba(41, 74, 75, 0.62));
+        opacity: 0.82;
+      }
+
+      .map-path.route-one {
+        left: 28%;
+        top: 66%;
+        width: 38%;
+        height: 4px;
+        transform: rotate(-36deg);
+      }
+
+      .map-path.route-two {
+        left: 63%;
+        top: 43%;
+        width: 13%;
+        height: 4px;
+        transform: rotate(-16deg);
+      }
+
+      .map-path.route-three {
+        left: 68%;
+        top: 28%;
+        width: 9%;
+        height: 4px;
+        transform: rotate(6deg);
+      }
+
+      .node {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--pine);
+        box-shadow: 0 0 0 6px rgba(41, 74, 75, 0.14);
+      }
+
+      .node.ukiah {
+        left: 24%;
+        top: 71%;
+      }
+
+      .node.mendo {
+        left: 60%;
+        top: 46%;
+      }
+
+      .node.fort {
+        left: 74%;
+        top: 28%;
+        background: var(--accent);
+        box-shadow: 0 0 0 6px rgba(141, 89, 56, 0.15);
+      }
+
+      .node.redwood {
+        left: 44%;
+        top: 35%;
+      }
+
+      .map-label {
+        position: absolute;
+        padding: 0.46rem 0.7rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(96, 78, 61, 0.08);
+        font-size: 0.76rem;
+        font-weight: 800;
+      }
+
+      .map-label.ukiah {
+        left: 9%;
+        top: 75%;
+      }
+
+      .map-label.mendo {
+        left: 50%;
+        top: 52%;
+      }
+
+      .map-label.fort {
+        right: 6%;
+        top: 17%;
+      }
+
+      .map-label.redwood {
+        left: 28%;
+        top: 20%;
+      }
+
+      .compact-list {
+        display: grid;
+        gap: 0.8rem;
+        margin-top: 1rem;
+      }
+
+      .compact-item {
+        padding: 0.95rem;
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(99, 79, 57, 0.08);
+      }
+
+      .compact-item strong {
+        display: block;
+      }
+
+      .compact-item p {
+        margin: 0.42rem 0 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        margin-top: 1rem;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 680px;
+      }
+
+      th,
+      td {
+        padding: 1rem 0.9rem;
+        text-align: left;
+        border-bottom: 1px solid rgba(98, 78, 61, 0.11);
+        vertical-align: top;
+      }
+
+      th {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+      }
+
+      td {
+        font-size: 0.95rem;
+      }
+
+      .callout-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .callout {
+        padding: 1.2rem;
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.74);
+        border: 1px solid rgba(99, 79, 57, 0.08);
+      }
+
+      .callout h3 {
+        margin: 0;
+        font-size: 1.15rem;
+      }
+
+      .callout p {
+        margin: 0.5rem 0 0;
+        color: var(--muted);
+      }
+
+      .bullet-list {
+        margin: 0.85rem 0 0;
+        padding-left: 1.15rem;
+        color: var(--muted);
+      }
+
+      .bullet-list li + li {
+        margin-top: 0.45rem;
+      }
+
+      .reference-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+
+      .reference-list a {
+        display: block;
+        text-decoration: none;
+        padding: 0.9rem 1rem;
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(99, 79, 57, 0.08);
+        font-size: 0.92rem;
+        font-weight: 700;
+      }
+
+      .footer-note {
+        margin-top: 1rem;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      @media (max-width: 1100px) {
+        .hero-grid,
+        .story-grid,
+        .summary-grid,
+        .gallery,
+        .option-grid,
+        .callout-grid,
+        .reference-list {
+          grid-template-columns: 1fr;
+        }
+
+        .gallery-stack {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .topbar-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .topnav {
+          justify-content: flex-start;
+        }
+
+        .hero-copy {
+          padding: 2.1rem 1.3rem 1.5rem;
+        }
+
+        .hotel-panel {
+          padding: 1rem;
+        }
+
+        .main-wrap,
+        .hero-wrap {
+          padding-left: 0.7rem;
+          padding-right: 0.7rem;
+        }
+
+        .section-card,
+        .day-card,
+        .sidebar-card {
+          padding: 1.15rem;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+
+        .day-head h2,
+        .sidebar-title {
+          font-size: 1.8rem;
+        }
+
+        .gallery-stack {
+          grid-template-columns: 1fr;
+        }
+
+        .meta-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media print {
+        :root {
+          --card: #ffffff;
+          --bg: #ffffff;
+        }
+
+        body {
+          background: #ffffff;
+        }
+
+        body::before,
+        .topbar,
+        .hero-actions,
+        .route-card a {
+          display: none !important;
+        }
+
+        .hero {
+          box-shadow: none;
+          border: 1px solid #d8d1c7;
+        }
+
+        .hero-grid,
+        .story-grid,
+        .summary-grid,
+        .gallery,
+        .option-grid,
+        .callout-grid,
+        .reference-list {
+          grid-template-columns: 1fr !important;
+        }
+
+        .card,
+        .photo-card,
+        .hotel-card {
+          box-shadow: none;
+          break-inside: avoid;
+        }
+
+        .hero-copy,
+        .hotel-panel,
+        .day-card,
+        .sidebar-card,
+        .section-card,
+        .summary-card {
+          padding: 1rem;
+        }
+
+        .photo-card {
+          min-height: 180px;
+        }
+
+        a {
+          text-decoration: none;
+          color: inherit;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand">Mendocino Coast Plan · 中文</div>
+          <nav class="topnav">
+            <a href="#overview">总览</a>
+            <a href="#itinerary">行程</a>
+            <a href="#map-routes">地图</a>
+            <a href="#nearby">附近</a>
+            <a href="#prep">准备</a>
+            <button type="button" id="print-button">打印 / 存 PDF</button>
+            <a class="lang-link" href="index.html" lang="en">EN</a>
+            <a class="lang-link is-active" href="index-zh.html" aria-current="page">中文</a>
+          </nav>
+        </div>
+      </header>
+
+      <div class="hero-wrap">
+        <section class="hero">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div>
+                <p class="eyebrow">2026 年 5 月 23 日周六 - 5 月 25 日周一</p>
+                <h1>Ukiah 住两晚，主打一整天 Mendocino 海岸线，再加一个清爽返程日。</h1>
+                <p class="hero-subhead">
+                  这是给旅途中直接打开看的中文版本：围绕你已经确认的 Ukiah 酒店，把 Emeryville brunch、
+                  Mendocino 海岸主日、周一返 Santa Clara 再去 SJC 的动线理顺，并把停车、吃饭、
+                  The Arch 拍照、Tesla 充电这些实用细节一起塞进来。
+                </p>
+              </div>
+
+              <div class="pill-row">
+                <span class="pill">Holiday Inn Express &amp; Suites Ukiah 住 2 晚</span>
+                <span class="pill">Memorial Day 周末节奏</span>
+                <span class="pill">手机查看友好 / 可打印</span>
+                <span class="pill">开车顺路不折返</span>
+              </div>
+
+              <div class="hero-actions">
+                <a class="button" href="#itinerary">打开行程</a>
+                <a
+                  class="button-secondary"
+                  href="https://www.google.com/maps/dir/?api=1&amp;origin=1270+Airport+Park+Blvd,+Ukiah,+CA+95482&amp;destination=24100+MacKerricher+Park+Road,+Fort+Bragg,+CA+95437&amp;waypoints=735+Main+Street,+Mendocino,+CA+95460%7C12301+North+Highway+1,+Mendocino,+CA+95460%7C13800+Point+Cabrillo+Drive,+Mendocino,+CA+95460%7C18220+North+Highway+1,+Fort+Bragg,+CA+95437%7C32096+North+Harbor+Drive,+Fort+Bragg,+CA+95437%7CElm+St+%26+Old+Haul+Rd,+Fort+Bragg,+CA+95437"
+                  target="_blank"
+                  rel="noreferrer"
+                  >打开第 2 天海岸路线</a
+                >
+                <a class="button-secondary" href="#map-routes">查看地图入口</a>
+              </div>
+            </div>
+
+            <div class="hotel-panel">
+              <div class="hotel-card">
+                <p class="hotel-label">已确认酒店</p>
+                <h2 class="hotel-name">Holiday Inn Express &amp; Suites Ukiah</h2>
+                <p>1270 Airport Park Blvd., Ukiah, California 95482 United States</p>
+                <p><strong>日期：</strong>2026 年 5 月 23-25 日</p>
+                <p><strong>预订电话：</strong>1-888-465-4329</p>
+                <p><strong>前台电话：</strong>1-707-462-1514</p>
+                <p><strong>入住：</strong>3:00 pm</p>
+                <p><strong>退房：</strong>11:00 am</p>
+
+                <div class="meta-grid">
+                  <div class="meta-box">
+                    <strong>行程逻辑</strong>
+                    5/23 是真正的进场日：南湾出发，Emeryville 吃 brunch，再北上去 Mendocino 晚餐；
+                    5/24 是完整海岸主日；5/25 保留活动感，但不做大绕路。
+                  </div>
+                  <div class="meta-box">
+                    <strong>开车风格</strong>
+                    周六一路北上，晚一点回 Ukiah；周日和周一都以酒店为锚点，尽量不折返。
+                  </div>
+                  <div class="meta-box">
+                    <strong>注意点</strong>
+                    Memorial Day 周末意味着更早出发、更难停车、热门餐厅更容易排队。
+                  </div>
+                  <div class="meta-box">
+                    <strong>天气感觉</strong>
+                    内陆偏暖，海边有风，分层穿搭最稳，拍照想出片的话浅色更友好。
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <main class="main-wrap">
+        <section id="overview" class="summary-grid">
+          <article class="summary-card card">
+            <h2>行程结构</h2>
+            <p>
+              周六是进场日：南湾出发，Emeryville 吃 brunch，尽量在傍晚前到 Mendocino；周日整天给海岸线；
+              周一保留活动感，但不做大绕路，最后回 Santa Clara 再去 SJC。
+            </p>
+            <div class="stat-line">
+              <span class="stat-pill">第 1 天：南湾 -> Emeryville -> Mendocino</span>
+              <span class="stat-pill">第 2 天：Mendocino / Fort Bragg 主日</span>
+              <span class="stat-pill">第 3 天：Ukiah 活动 + 返程</span>
+            </div>
+          </article>
+
+          <article class="summary-card card">
+            <h2>核心车程</h2>
+            <p>
+              真正要守住的是周六和周一。周六不能把 brunch 拖太晚，否则 Mendocino 晚餐会变得很被动；
+              周一虽然 7:00 pm 到 SJC 即可，但还是建议把活动都压在 Ukiah 附近。
+            </p>
+            <div class="stat-line">
+              <span class="stat-pill">2900 Hearth -> Shellmound：约 79 分</span>
+              <span class="stat-pill">Shellmound -> Mendocino：约 217 分</span>
+              <span class="stat-pill">Ukiah -> Headlands：约 79 分</span>
+              <span class="stat-pill">CTTB -> Santa Clara：约 211 分</span>
+            </div>
+          </article>
+
+          <article class="summary-card card">
+            <h2>天气与穿搭</h2>
+            <p>
+              已有笔记显示周末大致是晴到多云，海边风会明显比 Ukiah 大。最稳是薄外套、好走的鞋、太阳镜，
+              如果要拍 The Arch，浅色衣服会更出片。
+            </p>
+            <div class="stat-line">
+              <span class="stat-pill">海边防风</span>
+              <span class="stat-pill">分层穿搭</span>
+              <span class="stat-pill">抓地力好的鞋</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="gallery">
+          <figure class="photo-card gallery-main">
+            <img
+              src="https://images.squarespace-cdn.com/content/v1/627ed0e5a22a9f195e6a3b09/1654631650248-XQW9HVTK7G3Z01P739KR/Mendocino_Headlands_IMG_2130.jpg"
+              alt="Mendocino Headlands cliffs and ocean"
+            />
+            <figcaption>Mendocino Headlands 是整趟海岸日的气质核心：悬崖、海风、散步、拍照都在这里定调。</figcaption>
+          </figure>
+
+          <div class="gallery-stack">
+            <figure class="photo-card">
+              <img
+                src="https://www.tripsavvy.com/thmb/j0SWUZeyklgAs9LFedpSK1ZpC1k%3D/1500x0/filters%3Ano_upscale%28%29%3Amax_bytes%28150000%29%3Astrip_icc%28%29/point-cabrillo-lighthouse-in-mendocino-520719270-5807b9c85f9b5805c2c9b43e.jpg"
+                alt="Point Cabrillo lighthouse"
+              />
+              <figcaption>Point Cabrillo 是灯塔感和海崖感最强的拍照点。</figcaption>
+            </figure>
+
+            <figure class="photo-card">
+              <img
+                src="https://media.california.com/media/_versions_jpg/articles/shutterstock_1266786478__3872x2592____v1222x580__.jpg"
+                alt="Fort Bragg coast scenery"
+              />
+              <figcaption>Fort Bragg 这段把港口、Glass Beach 和 MacKerricher 的潮汐池 / 海豹观景串起来最顺。</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <div class="story-grid">
+          <div>
+            <section id="itinerary" class="section-card card">
+              <p class="section-kicker">逐日行程</p>
+              <h2 class="section-title">把时间、动线、拍照和吃饭都说清楚。</h2>
+              <p class="section-copy">
+                这一版中文页面会更偏路上直接看。每个时间段都尽量写成：几点到几点、从哪到哪、为什么值得停。
+              </p>
+            </section>
+
+            <article class="day-card card">
+              <div class="day-head">
+                <span class="day-index">第 1 天</span>
+                <h2>周六 5/23｜南湾出发，Emeryville brunch，Mendocino 晚餐窗口，晚点回 Ukiah</h2>
+                <p>
+                  这一天的重点不是塞很多点，而是让长途开车不干、但又不把晚上弄得很赶。核心顺序是：
+                  `2900 Hearth Pl -> Shellmound / Emeryville -> 可选 Healdsburg -> Mendocino -> Ukiah`。
+                </p>
+              </div>
+
+              <div class="planner-note">
+                <strong>周六判断标准</strong>
+                如果你们想把 Mendocino 晚餐打得更稳，真正该守住的是 <strong>10:45 am - 11:00 am</strong> 左右离开 Emeryville。
+                Healdsburg 是最先该切掉的可选停靠点。
+              </div>
+
+              <div class="timeline">
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">8:00 am - 9:20 am | 2900 Hearth Pl -> 6251 Shellmound St | 开车约 79 分</span>
+                  </div>
+                  <h3 class="stop-title">从 Santa Clara / South Bay 出发</h3>
+                  <p class="stop-copy">
+                    Memorial Day 周末北上容易堵，所以这天宁可早点出发。`6251 Shellmound St` 这个锚点好用的地方在于：
+                    旁边就是 Bay Street、Peregrine、Doyle、Marina Park，停车和改计划都方便。
+                  </p>
+                  <div class="tags">
+                    <span class="tag">车程</span>
+                    <span class="tag warn">周末车流</span>
+                    <span class="tag">East Bay 锚点</span>
+                  </div>
+                  <div class="actions-row">
+                    <a class="maps-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=2900+Hearth+Pl,+Santa+Clara,+CA+95051&amp;destination=6251+Shellmound+St,+Emeryville,+CA+94608" target="_blank" rel="noreferrer">南湾到 Shellmound</a>
+                  </div>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">9:25 am - 11:05 am | Marina Park + brunch cluster | 停留约 100 分</span>
+                  </div>
+                  <h3 class="stop-title">Emeryville：海边小停 + brunch</h3>
+                  <p class="stop-copy">
+                    `Marina Park` 是一个低绕路高回报的小停点，官方直接写了可以看旧金山和金门桥。吃 brunch 的默认最优解还是
+                    <strong>Doyle Street Cafe</strong>，适合坐下来吃得完整一点；
+                    <strong>Peregrine Cafe</strong> 是最快最不拖节奏的选项。要是你们决定完全放弃 Healdsburg，
+                    才值得考虑更重型的 `Flores / Honor / Fogo`。
+                  </p>
+                  <div class="tags">
+                    <span class="tag">看景</span>
+                    <span class="tag">早午餐</span>
+                    <span class="tag ok">节奏最稳</span>
+                  </div>
+                  <div class="actions-row">
+                    <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=3300+Powell+Street,+Emeryville,+CA+94608" target="_blank" rel="noreferrer">Marina Park</a>
+                    <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=5515+Doyle+Street,+Emeryville,+CA+94608" target="_blank" rel="noreferrer">Doyle</a>
+                    <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=5800+Shellmound+St,+Emeryville,+CA+94608" target="_blank" rel="noreferrer">Peregrine</a>
+                  </div>
+                  <p class="subtle-line">
+                    点单最实用：Doyle 可以点 `Miguel Moraga omelette`、`Doyle Street omelette` 或法式吐司；
+                    Peregrine 更适合 `beignets`、`poutine` 和一杯咖啡快速走人。
+                  </p>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">11:05 am - 4:10 pm | Emeryville -> 可选 Healdsburg -> Mendocino | 长途主段</span>
+                  </div>
+                  <h3 class="stop-title">长途北上：只留一个值得的顺路点</h3>
+                  <p class="stop-copy">
+                    这段最容易写得很满，但真正稳的做法是只保留一个顺路、真的有记忆点的小停。
+                    如果想逛老城区就看 `Historic Downtown Petaluma`；如果想要一个一看就知道为什么有名的点，
+                    选 <strong>Marin French Cheese Co.</strong>，因为它自己写明了是
+                    <strong>美国最老的奶酪公司</strong>。如果已经接近中午才离开 Emeryville，
+                    这些都可以直接不去。
+                  </p>
+                  <div class="tags">
+                    <span class="tag">车程</span>
+                    <span class="tag">可选</span>
+                    <span class="tag warn">最多留一个</span>
+                  </div>
+                  <div class="actions-row">
+                    <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=210+Lakeville+Street,+Petaluma,+CA+94952" target="_blank" rel="noreferrer">Petaluma</a>
+                    <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=7510+Pt.+Reyes-Petaluma+Rd,+Petaluma,+CA+94952" target="_blank" rel="noreferrer">Marin French Cheese</a>
+                    <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=Matheson+Street+and+Healdsburg+Avenue,+Healdsburg,+CA+95448" target="_blank" rel="noreferrer">Healdsburg Plaza</a>
+                  </div>
+                  <p class="subtle-line">
+                    如果你们确实还想在 Highway 128 上再停一下，`Boonville General Store` 是最有记忆点的小停；
+                    `Anderson Valley Brewing` 和 `Navarro` 更适合把这天改成真正的酒乡半日，而不是硬塞进去。
+                  </p>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">4:10 pm - 5:10 pm | 到达 Mendocino，停车，选择晚餐策略 | 晚饭后回 Ukiah 约 79 分</span>
+                  </div>
+                  <h3 class="stop-title">Mendocino 晚餐策略：先冲 Luna，不行就快速 pivot</h3>
+                  <p class="stop-copy">
+                    现在没有确认到 Luna 订位，所以关键不是 5 点到，而是要在
+                    <strong>4:30 pm 左右进镇</strong>。Luna 官方写的是 `bar walk-ins 5 pm 开始`，
+                    普通 `walk-ins` 则是 `8 pm` 才开始。也就是说，如果到
+                    <strong>5:10 pm</strong> 还看不到很快能坐下的机会，就直接转去
+                    `Trillium / Cafe Beaujolais / Mendocino Cafe`，不要把整晚耗在等位上。
+                  </p>
+                  <div class="tags">
+                    <span class="tag">吃饭</span>
+                    <span class="tag ok">Luna 优先</span>
+                    <span class="tag">可随时切换</span>
+                    <span class="tag">回酒店</span>
+                  </div>
+                  <div class="actions-row">
+                    <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=955+Ukiah+Street,+Mendocino,+CA+95460" target="_blank" rel="noreferrer">Luna</a>
+                    <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=10390+Kasten+Street,+Mendocino,+CA+95460" target="_blank" rel="noreferrer">Trillium</a>
+                    <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=961+Ukiah+Street,+Mendocino,+CA+95460" target="_blank" rel="noreferrer">Cafe Beaujolais</a>
+                    <a class="link-chip" href="https://www.google.com/maps/search/?api=1&amp;query=10451+Lansing+Street,+Mendocino,+CA+95460" target="_blank" rel="noreferrer">Mendocino Cafe</a>
+                  </div>
+                  <p class="subtle-line">
+                    点单提示：Luna 最值得冲的是 `spaghetti carbonara`、`porcini tortelli`、
+                    `cappellacci alla zucca`、`cioppino`。Mendocino Cafe 最稳的是
+                    `award-winning clam chowder`、`crab cake sandwich`、`blackened rockfish sandwich`。
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="day-card card">
+              <div class="day-head">
+                <span class="day-index">第 2 天</span>
+                <h2>周日 5/24｜整天给 Mendocino 海岸主日</h2>
+                <p>
+                  这是这趟最值钱的一天。顺序保持北上链最漂亮：`Headlands -> village lunch -> Russian Gulch -> Point Cabrillo -> 可选 Gardens -> Princess -> Glass Beach -> MacKerricher`。
+                </p>
+              </div>
+
+              <div class="planner-note">
+                <strong>周日判断标准</strong>
+                如果这天开始变长，最先切的是 `Botanical Gardens`；如果又累又晚，就把 `MacKerricher` 缩成很短的 tide-pool / seal look。
+              </div>
+
+              <div class="timeline">
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">8:00 am - 9:20 am | Ukiah -> Mendocino Headlands | 开车约 79 分</span>
+                  </div>
+                  <h3 class="stop-title">先看 QuickMap，再出发去海边</h3>
+                  <p class="stop-copy">
+                    这段就按原来的谨慎逻辑走：出发前先看 `Caltrans QuickMap`，确认 `SR-20 / SR-128 / Hwy 1`
+                    有没有施工或异常。Tesla 的话，建议这天也不要带着低电量去碰运气。
+                  </p>
+                  <div class="tags">
+                    <span class="tag">车程</span>
+                    <span class="tag warn">路况先查</span>
+                    <span class="tag warn">Tesla 提前充</span>
+                  </div>
+                  <div class="actions-row">
+                    <a class="maps-link" href="https://quickmap.dot.ca.gov/" target="_blank" rel="noreferrer">QuickMap</a>
+                  </div>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">9:20 am - 10:45 am | Mendocino Headlands | 停留约 85 分</span>
+                  </div>
+                  <h3 class="stop-title">Mendocino Headlands + The Arch 拍照攻略</h3>
+                  <p class="stop-copy">
+                    Headlands 仍然是必去。这里是你原笔记里最经典的海边悬崖散步点。至于
+                    <strong>The Arch</strong>：土路走到海边后会出现分叉，<strong>模特走左边</strong>，
+                    <strong>摄影师走右边</strong>。模特那边要在左侧这片地的靠右位置找一个略隐蔽的小土路口，
+                    顺着下去就能上拱门；摄影师则一定要走到土路最尽头，画面才完整。拱门本身不算窄，
+                    但地面是砂石，建议穿抓地力好的鞋，风也会很大。你给的经验时间点是
+                    <strong>12:30 pm 左右最出片</strong>，这版行程把它放早是为了更容易停车；如果你们把照片优先级放第一，
+                    就要接受把 Headlands 整体后移。
+                  </p>
+                  <div class="tags">
+                    <span class="tag">看景</span>
+                    <span class="tag">The Arch</span>
+                    <span class="tag ok">拍照主场</span>
+                  </div>
+                  <div class="actions-row">
+                    <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=735+Main+Street,+Mendocino,+CA+95460" target="_blank" rel="noreferrer">Headlands 地图</a>
+                  </div>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">10:45 am - 12:15 pm | Headlands -> village 约 5 分 | 停留约 90 分</span>
+                  </div>
+                  <h3 class="stop-title">Mendocino village 午饭 + 小镇逛逛</h3>
+                  <p class="stop-copy">
+                    这顿饭放在 Headlands 后面最顺。周日不建议把 `Trillium` 当午饭主锚，因为官方现在写的是
+                    周五和周六午餐更合适。周日更稳的是 `Mendocino Cafe` 或 `Fog Eater`。
+                    如果想吃得最省心，点 `clam chowder / crab cake sandwich / blackened rockfish sandwich`；
+                    如果想吃得更特别一点，`Fog Eater` 的 `corn bread French toast` 是最值得记住的一个。
+                  </p>
+                  <div class="tags">
+                    <span class="tag">吃饭</span>
+                    <span class="tag">小镇</span>
+                    <span class="tag warn">Trillium 午餐不优先</span>
+                  </div>
+                  <div class="actions-row">
+                    <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=10451+Lansing+Street,+Mendocino,+CA+95460" target="_blank" rel="noreferrer">Mendocino Cafe</a>
+                    <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=45104+Main+Street,+Mendocino,+CA+95460" target="_blank" rel="noreferrer">Fog Eater</a>
+                    <a class="link-chip" href="https://www.google.com/maps/search/?api=1&amp;query=10390+Kasten+Street,+Mendocino,+CA+95460" target="_blank" rel="noreferrer">Trillium</a>
+                  </div>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">12:25 pm - 2:35 pm | Russian Gulch + Point Cabrillo | 连着看最顺</span>
+                  </div>
+                  <h3 class="stop-title">Russian Gulch 然后 Point Cabrillo</h3>
+                  <p class="stop-copy">
+                    `Russian Gulch` 最适合走轻量版：桥、海崖、sinkhole / blowhole 氛围看一轮就够。
+                    接着去 `Point Cabrillo`，停车入口请直接用
+                    <strong>13800 Point Cabrillo Drive</strong>，不要用旧的 `45300 Lighthouse Rd` 当整条路线的途经点。
+                    从上面停车场走到灯塔大概半英里，是这趟最值得的灯塔照片点之一。
+                  </p>
+                  <div class="tags">
+                    <span class="tag">看景</span>
+                    <span class="tag">桥景</span>
+                    <span class="tag">灯塔</span>
+                  </div>
+                  <div class="actions-row">
+                    <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=12301+North+Highway+1,+Mendocino,+CA+95460" target="_blank" rel="noreferrer">Russian Gulch</a>
+                    <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=13800+Point+Cabrillo+Drive,+Mendocino,+CA+95460" target="_blank" rel="noreferrer">Point Cabrillo</a>
+                  </div>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">2:50 pm - 5:15 pm | 可选 Gardens，然后去 Noyo Harbor 吃海鲜</span>
+                  </div>
+                  <h3 class="stop-title">Botanical Gardens 可选，Princess Seafood 作为主晚饭点</h3>
+                  <p class="stop-copy">
+                    `Mendocino Coast Botanical Gardens` 是最优雅的可选加点，花园、海边步道、节奏会慢下来。
+                    如果你们更想留体力给 Fort Bragg，就直接切掉。`Princess Seafood` 则更适合当默认主饭点，
+                    因为它让整天路线继续北上，不用回头。这里最好的吃法不是背死菜单，而是看
+                    <strong>daily specials board</strong>，优先新鲜当天海货；如果去 market &amp; deli，
+                    可记住 `grilled oysters / chowder / crab rolls`。
+                  </p>
+                  <div class="tags">
+                    <span class="tag">可选</span>
+                    <span class="tag">吃饭</span>
+                    <span class="tag ok">最顺的晚饭点</span>
+                  </div>
+                  <div class="actions-row">
+                    <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=18220+North+Highway+1,+Fort+Bragg,+CA+95437" target="_blank" rel="noreferrer">Gardens</a>
+                    <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=32096+North+Harbor+Drive,+Fort+Bragg,+CA+95437" target="_blank" rel="noreferrer">Princess Seafood</a>
+                  </div>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">5:25 pm - 6:45 pm | Glass Beach -> MacKerricher | 轻量海边收尾</span>
+                  </div>
+                  <h3 class="stop-title">Glass Beach 快拍，然后 MacKerricher 看潮汐池 / 海豹</h3>
+                  <p class="stop-copy">
+                    `Glass Beach` 保持短停最对：下去拍照、看看海玻璃、不要捡。接着去 `MacKerricher`，
+                    这就是你现在这份 list 里最明确的 <strong>潮汐池</strong> stop。
+                    如果还想再看一点海边，又不想走很久，这里很适合做收尾。累了就提前直接回 Ukiah。
+                  </p>
+                  <div class="tags">
+                    <span class="tag">海边</span>
+                    <span class="tag">潮汐池</span>
+                    <span class="tag">野生动物</span>
+                  </div>
+                  <div class="actions-row">
+                    <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=Elm+St+%26+Old+Haul+Rd,+Fort+Bragg,+CA+95437" target="_blank" rel="noreferrer">Glass Beach</a>
+                    <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=24100+MacKerricher+Park+Road,+Fort+Bragg,+CA+95437" target="_blank" rel="noreferrer">MacKerricher</a>
+                    <a class="link-chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=24100+MacKerricher+Park+Road,+Fort+Bragg,+CA+95437&amp;destination=1270+Airport+Park+Blvd,+Ukiah,+CA+95482" target="_blank" rel="noreferrer">回 Ukiah</a>
+                  </div>
+                  <p class="subtle-line">
+                    如果你们之后想认真玩 Willits，`Skunk Train` 值得专门留半天；如果只是返程累了想伸展，
+                    `Mariposa Market` 或 depot 周边就够了。
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="day-card card">
+              <div class="day-head">
+                <span class="day-index">第 3 天</span>
+                <h2>周一 5/25｜Ukiah 周边活动，回 Santa Clara，再去 SJC</h2>
+                <p>
+                  按你最新规则，这天不需要太早冲机场，所以周一还是能保留活动感。核心是：
+                  活动只放在 Ukiah 附近，不再做 Montgomery Woods 或额外海边绕路。
+                </p>
+              </div>
+
+              <div class="option-grid">
+                <section class="option-card">
+                  <h3>主方案｜活动感更完整</h3>
+                  <ul class="bullet-list">
+                    <li>9:00 am - 9:30 am：退房，上车。</li>
+                    <li>9:35 am - 10:20 am：Ukiah downtown / Grace Hudson 一带散步。Museum 周一关门，就当咖啡和走走。</li>
+                    <li>10:30 am - 11:30 am：Lake Mendocino，轻松湖边散步。</li>
+                    <li>11:40 am - 1:10 pm：City of Ten Thousand Buddhas，校园和素食午饭都放这里。</li>
+                    <li>1:10 pm - 4:45 pm：开回 2900 Hearth Pl, Santa Clara。</li>
+                    <li>4:45 pm - 6:30 pm：回家整理、吃东西、给假期车流留 buffer。</li>
+                    <li>6:30 pm - 7:00 pm：去 SJC，7 点左右到。</li>
+                  </ul>
+                  <div class="tags">
+                    <span class="tag">活动日</span>
+                    <span class="tag">返程</span>
+                    <span class="tag ok">最均衡</span>
+                  </div>
+                  <div class="actions-row">
+                    <a class="link-chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=1270+Airport+Park+Blvd,+Ukiah,+CA+95482&amp;destination=1701+Airport+Blvd,+San+Jose,+CA+95110&amp;waypoints=431+South+Main+Street,+Ukiah,+CA+95482%7C1160+Lake+Mendocino+Drive,+Ukiah,+CA+95482%7C4951+Bodhi+Way,+Ukiah,+CA+95482%7C2900+Hearth+Pl,+Santa+Clara,+CA+95051" target="_blank" rel="noreferrer">活动版路线</a>
+                  </div>
+                </section>
+
+                <section class="option-card">
+                  <h3>轻量版｜如果南下路况已经开始难看</h3>
+                  <ul class="bullet-list">
+                    <li>9:00 am - 9:30 am：退房。</li>
+                    <li>9:40 am - 10:50 am：Lake Mendocino。</li>
+                    <li>11:00 am - 12:30 pm：City of Ten Thousand Buddhas。</li>
+                    <li>12:30 pm - 4:05 pm：开回 2900 Hearth Pl。</li>
+                    <li>4:05 pm - 6:30 pm：在家 buffer。</li>
+                    <li>6:30 pm - 7:00 pm：去 SJC。</li>
+                  </ul>
+                  <div class="tags">
+                    <span class="tag">自然</span>
+                    <span class="tag">寺院</span>
+                    <span class="tag warn">更早南下</span>
+                  </div>
+                  <div class="actions-row">
+                    <a class="link-chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=1270+Airport+Park+Blvd,+Ukiah,+CA+95482&amp;destination=1701+Airport+Blvd,+San+Jose,+CA+95110&amp;waypoints=1160+Lake+Mendocino+Drive,+Ukiah,+CA+95482%7C4951+Bodhi+Way,+Ukiah,+CA+95482%7C2900+Hearth+Pl,+Santa+Clara,+CA+95051" target="_blank" rel="noreferrer">轻量版路线</a>
+                  </div>
+                </section>
+              </div>
+            </article>
+
+            <section id="nearby" class="section-card card">
+              <p class="section-kicker">酒店附近</p>
+              <h2 class="section-title">Ukiah 周边值得记住的近场备选</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>地点</th>
+                      <th>适合做什么</th>
+                      <th>建议时长</th>
+                      <th>一句话提醒</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Lake Mendocino</strong></td>
+                      <td>湖边散步、轻 hiking、picnic</td>
+                      <td>1-2 小时</td>
+                      <td>最适合当轻松开场或轻松收尾。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>City of Ten Thousand Buddhas</strong></td>
+                      <td>安静逛校园、素食午饭</td>
+                      <td>1-1.5 小时</td>
+                      <td>穿着保守，不带肉和酒。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Schat's Bakery at Friedman's</strong></td>
+                      <td>咖啡、面包、近酒店早餐</td>
+                      <td>20-40 分钟</td>
+                      <td>实用型补给点，不是景点型餐厅。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Parducci Wine Cellars</strong></td>
+                      <td>轻松 tasting</td>
+                      <td>约 1 小时</td>
+                      <td>只有不需要开车的人才适合认真喝。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Montgomery Woods</strong></td>
+                      <td>红木、fern forest、短徒步</td>
+                      <td>半天</td>
+                      <td>想看自然时很值，但不适合 flight day。</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="section-card card">
+              <p class="section-kicker">付费体验</p>
+              <h2 class="section-title">值得专门留半天的活动换挡项</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>体验</th>
+                      <th>适合谁</th>
+                      <th>建议时长</th>
+                      <th>提醒</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Ricochet Ridge Ranch</strong></td>
+                      <td>新手友好、亲子、想体验骑马</td>
+                      <td>2-3 小时以上</td>
+                      <td>你给的体验反馈很好：老板健谈、新手友好、阴天也有新鲜感。官方当前显示 beach ride 从 $65 起，建议至少提前一天订。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Skunk Train, Willits</strong></td>
+                      <td>亲子友好、森林火车、轻松下午</td>
+                      <td>2-3 小时以上</td>
+                      <td>要买票；你给的笔记说有约 1 小时和 2 小时两类路线，火车会进森林，车站周边还有店、咖啡馆、书店。适合认真排半天，不适合当 20 分钟顺路点。</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <aside class="sidebar-stack">
+            <section id="map-routes" class="sidebar-card card">
+              <p class="section-kicker">地图与路线</p>
+              <h2 class="sidebar-title">直接能点开的路线入口</h2>
+              <p class="section-copy">
+                出发当天真正的实时导航仍然交给 Google Maps，但这里把三个主要日程的路线和关键点入口都留好了。
+              </p>
+
+              <div class="map-art">
+                <div class="map-path route-one"></div>
+                <div class="map-path route-two"></div>
+                <div class="map-path route-three"></div>
+                <div class="node ukiah"></div>
+                <div class="node mendo"></div>
+                <div class="node fort"></div>
+                <div class="node redwood"></div>
+                <div class="map-label ukiah">Ukiah 酒店</div>
+                <div class="map-label mendo">Mendocino 海岸核心</div>
+                <div class="map-label fort">Fort Bragg / Noyo</div>
+                <div class="map-label redwood">Montgomery Woods</div>
+              </div>
+
+              <div class="route-cards">
+                <div class="route-card">
+                  <h3>第 1 天路线</h3>
+                  <p>2900 Hearth -> Shellmound 约 79 分，Healdsburg 可选，最后到 Mendocino 晚饭，再回 Ukiah。</p>
+                  <a href="https://www.google.com/maps/dir/?api=1&amp;origin=2900+Hearth+Pl,+Santa+Clara,+CA+95051&amp;destination=1270+Airport+Park+Blvd,+Ukiah,+CA+95482&amp;waypoints=6251+Shellmound+St,+Emeryville,+CA+94608%7C3300+Powell+Street,+Emeryville,+CA+94608%7C5515+Doyle+Street,+Emeryville,+CA+94608%7CMatheson+Street+and+Healdsburg+Avenue,+Healdsburg,+CA+95448%7C955+Ukiah+Street,+Mendocino,+CA+95460" target="_blank" rel="noreferrer">打开路线</a>
+                </div>
+                <div class="route-card">
+                  <h3>第 2 天海岸路线</h3>
+                  <p>Ukiah -> Headlands -> Russian Gulch -> Point Cabrillo -> Gardens -> Noyo -> Glass Beach -> MacKerricher。</p>
+                  <a href="https://www.google.com/maps/dir/?api=1&amp;origin=1270+Airport+Park+Blvd,+Ukiah,+CA+95482&amp;destination=24100+MacKerricher+Park+Road,+Fort+Bragg,+CA+95437&amp;waypoints=735+Main+Street,+Mendocino,+CA+95460%7C12301+North+Highway+1,+Mendocino,+CA+95460%7C13800+Point+Cabrillo+Drive,+Mendocino,+CA+95460%7C18220+North+Highway+1,+Fort+Bragg,+CA+95437%7C32096+North+Harbor+Drive,+Fort+Bragg,+CA+95437%7CElm+St+%26+Old+Haul+Rd,+Fort+Bragg,+CA+95437" target="_blank" rel="noreferrer">打开海岸路线</a>
+                  <a href="https://www.google.com/maps/dir/?api=1&amp;origin=24100+MacKerricher+Park+Road,+Fort+Bragg,+CA+95437&amp;destination=1270+Airport+Park+Blvd,+Ukiah,+CA+95482" target="_blank" rel="noreferrer">从 MacKerricher 回 Ukiah</a>
+                </div>
+                <div class="route-card">
+                  <h3>第 3 天活动版</h3>
+                  <p>酒店 -> Ukiah downtown / Grace Hudson 一带 -> Lake Mendocino -> CTTB -> 2900 Hearth -> SJC。</p>
+                  <a href="https://www.google.com/maps/dir/?api=1&amp;origin=1270+Airport+Park+Blvd,+Ukiah,+CA+95482&amp;destination=1701+Airport+Blvd,+San+Jose,+CA+95110&amp;waypoints=431+South+Main+Street,+Ukiah,+CA+95482%7C1160+Lake+Mendocino+Drive,+Ukiah,+CA+95482%7C4951+Bodhi+Way,+Ukiah,+CA+95482%7C2900+Hearth+Pl,+Santa+Clara,+CA+95051" target="_blank" rel="noreferrer">打开路线</a>
+                </div>
+                <div class="route-card">
+                  <h3>第 3 天轻量版</h3>
+                  <p>酒店 -> Lake Mendocino -> CTTB -> 2900 Hearth -> SJC，更适合南向车流偏重时使用。</p>
+                  <a href="https://www.google.com/maps/dir/?api=1&amp;origin=1270+Airport+Park+Blvd,+Ukiah,+CA+95482&amp;destination=1701+Airport+Blvd,+San+Jose,+CA+95110&amp;waypoints=1160+Lake+Mendocino+Drive,+Ukiah,+CA+95482%7C4951+Bodhi+Way,+Ukiah,+CA+95482%7C2900+Hearth+Pl,+Santa+Clara,+CA+95051" target="_blank" rel="noreferrer">打开轻量路线</a>
+                </div>
+              </div>
+
+              <div class="compact-list">
+                <div class="compact-item">
+                  <strong>第 1 天顺路点</strong>
+                  <p>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=3300+Powell+Street,+Emeryville,+CA+94608" target="_blank" rel="noreferrer">Marina Park</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=210+Lakeville+Street,+Petaluma,+CA+94952" target="_blank" rel="noreferrer">Petaluma</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=7510+Pt.+Reyes-Petaluma+Rd,+Petaluma,+CA+94952" target="_blank" rel="noreferrer">Marin French Cheese</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Matheson+Street+and+Healdsburg+Avenue,+Healdsburg,+CA+95448" target="_blank" rel="noreferrer">Healdsburg Plaza</a>
+                  </p>
+                </div>
+                <div class="compact-item">
+                  <strong>Highway 128 顺路特色小停</strong>
+                  <p>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=14077+Highway+128,+Boonville,+CA+95415" target="_blank" rel="noreferrer">Boonville General Store</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=17700+Boonville+Rd,+Boonville,+CA+95415" target="_blank" rel="noreferrer">Anderson Valley Brewing</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=5601+Highway+128,+Philo,+CA+95466" target="_blank" rel="noreferrer">Navarro</a>
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section class="sidebar-card card">
+              <p class="section-kicker">即时提醒</p>
+              <h2 class="sidebar-title">路上最容易真的用到的提醒</h2>
+              <div class="compact-list">
+                <div class="compact-item">
+                  <strong>Luna</strong>
+                  <p>没有订位的话，目标不是 5 点到门口，而是 4:30 左右先停车进镇，5:10 左右没戏就 pivot。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>The Arch 光线</strong>
+                  <p>你给的经验时间是 12:30 左右最蓝最出片；当前路线把 Headlands 放早是为了停车更轻松。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>潮汐池</strong>
+                  <p>如果有人问潮汐池到底在哪，当前这份计划里最明确的答案就是 MacKerricher。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Tesla</strong>
+                  <p>Santa Rosa 往 Fort Bragg 之后快充不算密，所以不要带着低电量碰运气，前面就充好。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Princess Seafood</strong>
+                  <p>主张看 specials board，不要把它当固定菜单餐厅来背；去之前再看一下当天营业情况。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Ricochet / Skunk Train</strong>
+                  <p>这两个都不是顺手加一下的点，真想玩就留出完整半天。</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="sidebar-card card">
+              <p class="section-kicker">为什么有名</p>
+              <h2 class="sidebar-title">这些名字为什么值得停一下</h2>
+              <div class="compact-list">
+                <div class="compact-item">
+                  <strong>Marin French Cheese Co.</strong>
+                  <p>它自己写明了：成立于 1865 年，是 <strong>美国最老的奶酪公司</strong>。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Historic Downtown Petaluma</strong>
+                  <p>不是随便一个旧城区，官方旅游信息说这里进入了国家历史名录，而且以铁立面老建筑风格著名。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Boonville General Store</strong>
+                  <p>不是普通加油站补给，而是有机早餐午餐、面包、local wine 都很强的 country store。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Anderson Valley Brewing</strong>
+                  <p>Anderson Valley 的老牌精酿酒厂，本身还是一个可以慢慢待着的 Beer Park。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Skunk Train</strong>
+                  <p>它不是普通交通工具，而是要买票进红杉林的森林小火车体验。</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="sidebar-card card">
+              <p class="section-kicker">吃什么</p>
+              <h2 class="sidebar-title">餐厅一句话介绍和推荐点法</h2>
+              <div class="compact-list">
+                <div class="compact-item">
+                  <strong>Doyle / Peregrine</strong>
+                  <p>Doyle 适合完整坐下来吃 brunch：omelette、French toast 都稳；Peregrine 适合快速咖啡 + beignets + poutine。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Flores / Honor / Fogo</strong>
+                  <p>这是放弃 Healdsburg 后才值得上的重型 brunch。Flores 可看 quesabirria；Honor 看 lemon ricotta beignets；Fogo 是大份量体验型 brunch。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Luna</strong>
+                  <p>北意家常路线，最值得记的是 carbonara、porcini tortelli、pumpkin cappellacci、cioppino。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Trillium / Cafe Beaujolais</strong>
+                  <p>Trillium 偏本地食材精致路线；Cafe Beaujolais 偏季节性法加州风。都适合当 Luna 的品质型备选。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Mendocino Cafe / Fog Eater</strong>
+                  <p>Mendocino Cafe 最稳最好懂：clam chowder、crab cake sandwich、rockfish sandwich。Fog Eater 更特别，vegetarian / vegan 友好，corn bread French toast 最值得记。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Princess Seafood</strong>
+                  <p>重点不是背菜名，而是看当天海鲜和 specials；如果去 market &amp; deli，可记住 grilled oysters、chowder、crab rolls。</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="sidebar-card card">
+              <p class="section-kicker">停车</p>
+              <h2 class="sidebar-title">哪些点怎么停车最省心</h2>
+              <div class="compact-list">
+                <div class="compact-item">
+                  <strong>Holiday Inn Ukiah</strong>
+                  <p>酒店免费自助停车，有 EV 充电位，整体最省心。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Emeryville</strong>
+                  <p>Bay Street 停车位很多，Marina Park 有明确停车场。Doyle / Peregrine 没有单独官方停车说明，最实用就是停 Bay Street 一带然后短走。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Mendocino village</strong>
+                  <p>最稳是进镇后停一次，再步行 Luna / Trillium / Cafe Beaujolais / Mendocino Cafe，不要在几个餐厅间反复挪车。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Russian Gulch / MacKerricher</strong>
+                  <p>这两个都是州立公园 day-use fee 模式，Russian Gulch 当前 $10，MacKerricher 当前 $8。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Point Cabrillo</strong>
+                  <p>请直接用 Point Cabrillo Drive 上方停车入口，别再用旧的 Lighthouse Rd waypoint 做整条 route。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Glass Beach</strong>
+                  <p>Elm Street 那个 lot 是当前这份计划里最顺手的进入点。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>SJC</strong>
+                  <p>路边上下客不能久停，有 cell-phone waiting area；真的要停车就去 hourly lots。</p>
+                </div>
+              </div>
+            </section>
+
+            <section id="prep" class="sidebar-card card">
+              <p class="section-kicker">出发前</p>
+              <h2 class="sidebar-title">这几条最值得提前准备</h2>
+              <ul class="bullet-list">
+                <li>出发前 48 小时再看一次天气和路况。</li>
+                <li>周六要保住晚餐节奏的话，Emeryville 最晚尽量 11:00 am 前离开。</li>
+                <li>如果 Luna 还是第一选择，Mendocino 尽量 4:30 pm 前停好车。</li>
+                <li>把停车区块提前存好，最实用的是 Mendocino village、Point Cabrillo、Glass Beach、SJC 那几条。</li>
+                <li>Tesla：Santa Rosa 之后不要赌快充，前面先充足。</li>
+                <li>海边风大，带薄外套、抓地力好的鞋、太阳镜。</li>
+                <li>周一只做 Ukiah 附近活动，不再加 Montgomery Woods 或其他海边绕路。</li>
+              </ul>
+            </section>
+
+            <section class="sidebar-card card">
+              <p class="section-kicker">确认状态</p>
+              <h2 class="sidebar-title">哪些已经确定，哪些还要现场判断</h2>
+              <div class="compact-list">
+                <div class="compact-item">
+                  <strong>酒店：已确认</strong>
+                  <p>Holiday Inn Express &amp; Suites Ukiah，5/23-5/25，3:00 pm 入住，11:00 am 退房。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>周一机场：已定策略</strong>
+                  <p>按你最新偏好，7:00 pm 左右到 SJC 即可，所以周一仍然安排活动。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Luna：未锁定</strong>
+                  <p>目前没有确认订位，所以周六要按现场 walk-in + 备选餐厅逻辑来走。</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Princess / Gardens：当天再看</strong>
+                  <p>Princess 要看当天营业和 specials；Botanical Gardens 本来就是可切项。</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="sidebar-card card">
+              <p class="section-kicker">小提醒</p>
+              <h2 class="sidebar-title">路上会省事的细节</h2>
+              <ul class="bullet-list">
+                <li>Glass Beach 不要捡海玻璃。</li>
+                <li>Point Cabrillo 从停车场走到灯塔大概半英里。</li>
+                <li>CTTB 要注意衣着、气味、饮食规矩。</li>
+                <li>回 Ukiah 的山路如果已经很累，宁可早点离开，也不要把最后一站拉太长。</li>
+                <li>一天下来最多保留一个真正的可选点，整天观感会高级很多。</li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+
+        <section class="section-card card">
+          <p class="section-kicker">参考链接</p>
+          <h2 class="section-title">这版中文页主要参考的官方入口</h2>
+          <p class="section-copy">
+            英文版里保留了更完整的链接池；中文版这里留最常用的官方入口，方便旅途中快速点开。
+          </p>
+          <div class="reference-list">
+            <a href="https://baystreetemeryville.com/about-us/" target="_blank" rel="noreferrer">Bay Street Emeryville</a>
+            <a href="https://baystreetemeryville.com/parking/" target="_blank" rel="noreferrer">Bay Street parking</a>
+            <a href="https://www.emeryville.org/Recreation/City-Parks/Marina-Park?lang_update=639134653377366205" target="_blank" rel="noreferrer">Emeryville Marina Park</a>
+            <a href="https://www.doylestreetcafe.com/menu.html" target="_blank" rel="noreferrer">Doyle Street Cafe menu</a>
+            <a href="https://www.lunatrattoria.com/menu" target="_blank" rel="noreferrer">Luna menu</a>
+            <a href="https://www.lunatrattoria.com/faqs" target="_blank" rel="noreferrer">Luna FAQ</a>
+            <a href="https://www.trilliummendocino.com/restaurant/menus/" target="_blank" rel="noreferrer">Trillium menus</a>
+            <a href="https://www.cafebeaujolais.com/home" target="_blank" rel="noreferrer">Cafe Beaujolais</a>
+            <a href="https://www.mendocinocafe.com/lunch.pdf" target="_blank" rel="noreferrer">Mendocino Cafe lunch</a>
+            <a href="https://fogeatercafe.com/brunch-menu" target="_blank" rel="noreferrer">Fog Eater brunch</a>
+            <a href="https://www.parks.ca.gov/mendocinoheadlands" target="_blank" rel="noreferrer">Mendocino Headlands</a>
+            <a href="https://pointcabrillo.org/visit/" target="_blank" rel="noreferrer">Point Cabrillo</a>
+            <a href="https://www.parks.ca.gov/?page_id=432" target="_blank" rel="noreferrer">Russian Gulch</a>
+            <a href="https://www.parks.ca.gov/?page_id=436" target="_blank" rel="noreferrer">MacKerricher</a>
+            <a href="https://www.gardenbythesea.org/" target="_blank" rel="noreferrer">Botanical Gardens</a>
+            <a href="https://www.visitmendocino.com/listing/princess-seafood/" target="_blank" rel="noreferrer">Princess Seafood</a>
+            <a href="https://horse-vacation.com/" target="_blank" rel="noreferrer">Ricochet Ridge Ranch</a>
+            <a href="https://horse-vacation.com/faq/" target="_blank" rel="noreferrer">Ricochet FAQ</a>
+            <a href="https://www.visitmendocino.com/listing/skunk-train-willits/" target="_blank" rel="noreferrer">Skunk Train</a>
+            <a href="https://cttbusa.org/visit_cttb/cttb.asp" target="_blank" rel="noreferrer">City of Ten Thousand Buddhas</a>
+            <a href="https://www.flysanjose.com/parking-transportation/picking-up-and-dropping-off" target="_blank" rel="noreferrer">SJC drop-off</a>
+          </div>
+          <p class="footer-note">
+            这页所有车程都只是规划估算，出发当天还是要再看 Google Maps 和 QuickMap。
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const printButton = document.getElementById("print-button");
+      if (printButton) {
+        printButton.addEventListener("click", () => window.print());
+      }
+    </script>
+  </body>
+</html>

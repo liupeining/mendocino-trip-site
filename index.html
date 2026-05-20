@@ -1,0 +1,2664 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mendocino Coast and Ukiah Travel Plan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f3ede4;
+        --card: rgba(255, 251, 246, 0.84);
+        --text: #1f1a16;
+        --muted: #6b645c;
+        --border: rgba(113, 97, 80, 0.18);
+        --accent: #8d5938;
+        --ok: #456a5a;
+        --warn: #b17a2a;
+        --danger: #a14d46;
+        --pine: #294a4b;
+        --mist: #d7e2e0;
+        --shadow: 0 24px 60px rgba(49, 35, 24, 0.14);
+        --radius-xl: 28px;
+        --radius-lg: 22px;
+        --radius-md: 16px;
+        --radius-sm: 12px;
+        --max: 1240px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0) 42%),
+          linear-gradient(180deg, #f7f2eb 0%, #f1eadf 45%, #ece4d7 100%);
+        line-height: 1.6;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06)),
+          linear-gradient(120deg, rgba(141, 89, 56, 0.04), transparent 36%),
+          linear-gradient(240deg, rgba(41, 74, 75, 0.045), transparent 38%);
+        mix-blend-mode: multiply;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+      }
+
+      .shell {
+        position: relative;
+        z-index: 1;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(18px);
+        background: rgba(247, 242, 235, 0.72);
+        border-bottom: 1px solid rgba(93, 73, 54, 0.1);
+      }
+
+      .topbar-inner {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0.9rem 1.3rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .brand {
+        font-size: 0.86rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 800;
+      }
+
+      .topnav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        align-items: center;
+        justify-content: flex-end;
+      }
+
+      .topnav a,
+      .topnav button {
+        border: 0;
+        background: rgba(255, 255, 255, 0.6);
+        color: var(--text);
+        text-decoration: none;
+        border-radius: 999px;
+        padding: 0.7rem 0.95rem;
+        font: inherit;
+        font-size: 0.88rem;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: inset 0 0 0 1px rgba(76, 62, 48, 0.08);
+      }
+
+      .topnav .lang-link.is-active {
+        background: var(--text);
+        color: #f8f4ef;
+        box-shadow: none;
+      }
+
+      .hero-wrap {
+        padding: 1.25rem 1.1rem 0;
+      }
+
+      .hero {
+        max-width: var(--max);
+        margin: 0 auto;
+        border-radius: 34px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        background:
+          linear-gradient(125deg, rgba(14, 23, 28, 0.78), rgba(14, 23, 28, 0.35)),
+          url("https://images.squarespace-cdn.com/content/v1/627ed0e5a22a9f195e6a3b09/1654631650248-XQW9HVTK7G3Z01P739KR/Mendocino_Headlands_IMG_2130.jpg")
+            center/cover;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(320px, 0.75fr);
+        min-height: 720px;
+      }
+
+      .hero-copy {
+        padding: 4.2rem 3rem 3rem;
+        color: #f8f4ef;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.25rem;
+      }
+
+      .eyebrow {
+        margin: 0 0 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        font-size: 0.82rem;
+        color: rgba(255, 244, 236, 0.78);
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(3.4rem, 7vw, 6.4rem);
+        line-height: 0.93;
+        letter-spacing: -0.03em;
+      }
+
+      .hero-subhead {
+        max-width: 42rem;
+        margin: 1rem 0 0;
+        font-size: 1.06rem;
+        color: rgba(255, 247, 240, 0.84);
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.58rem 0.9rem;
+        border-radius: 999px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: #fff3ea;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        padding-top: 0.45rem;
+      }
+
+      .button,
+      .button-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 50px;
+        padding: 0.9rem 1.2rem;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 0.92rem;
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .button:hover,
+      .button-secondary:hover,
+      .route-card a:hover,
+      .link-chip:hover,
+      .maps-link:hover {
+        transform: translateY(-1px);
+      }
+
+      .button {
+        background: #fff1e4;
+        color: #402819;
+        box-shadow: 0 14px 30px rgba(12, 10, 8, 0.16);
+      }
+
+      .button-secondary {
+        background: rgba(255, 255, 255, 0.13);
+        color: #f8f4ef;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      .hotel-panel {
+        align-self: stretch;
+        background: linear-gradient(180deg, rgba(255, 250, 245, 0.92), rgba(250, 244, 236, 0.84));
+        backdrop-filter: blur(8px);
+        padding: 2.2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+
+      .hotel-card {
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: var(--radius-xl);
+        padding: 1.6rem;
+        border: 1px solid rgba(92, 72, 54, 0.08);
+        box-shadow: 0 20px 50px rgba(73, 54, 37, 0.12);
+      }
+
+      .hotel-label {
+        margin: 0;
+        font-size: 0.78rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 800;
+      }
+
+      .hotel-name {
+        margin: 0.45rem 0 0.55rem;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2rem;
+        line-height: 1.04;
+      }
+
+      .hotel-card p {
+        margin: 0.35rem 0;
+      }
+
+      .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem;
+        margin-top: 1rem;
+      }
+
+      .meta-box {
+        border-radius: var(--radius-md);
+        background: rgba(247, 241, 234, 0.9);
+        border: 1px solid rgba(97, 79, 62, 0.08);
+        padding: 0.95rem;
+      }
+
+      .meta-box strong {
+        display: block;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+        margin-bottom: 0.32rem;
+      }
+
+      .main-wrap {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 1.5rem 1.1rem 3.4rem;
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        box-shadow: 0 18px 40px rgba(66, 48, 31, 0.08);
+      }
+
+      .summary-card {
+        padding: 1.35rem 1.35rem 1.25rem;
+      }
+
+      .summary-card h2,
+      .summary-card h3,
+      .section-title,
+      .day-head h2,
+      .sidebar-title,
+      .subsection h2 {
+        margin: 0;
+        font-family: "Cormorant Garamond", serif;
+        line-height: 1.04;
+        letter-spacing: -0.02em;
+      }
+
+      .summary-card h2 {
+        font-size: 1.8rem;
+      }
+
+      .summary-card p {
+        margin: 0.7rem 0 0;
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+
+      .stat-line {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 0.95rem;
+      }
+
+      .stat-pill {
+        padding: 0.52rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 800;
+        background: rgba(41, 74, 75, 0.08);
+        color: var(--pine);
+      }
+
+      .story-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.82fr);
+        gap: 1rem;
+        align-items: start;
+        margin-top: 1rem;
+      }
+
+      .section-card {
+        padding: 1.6rem;
+      }
+
+      .section-kicker {
+        margin: 0 0 0.55rem;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+      }
+
+      .section-copy {
+        color: var(--muted);
+        max-width: 48rem;
+        margin-top: 0.5rem;
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .gallery-main,
+      .gallery-stack {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .photo-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius-xl);
+        min-height: 260px;
+        box-shadow: 0 18px 40px rgba(53, 37, 24, 0.12);
+      }
+
+      .photo-card img {
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .photo-card figcaption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 1.1rem 1.2rem 1rem;
+        color: #fff9f3;
+        background: linear-gradient(180deg, rgba(18, 17, 16, 0) 0%, rgba(18, 17, 16, 0.72) 86%);
+        font-size: 0.92rem;
+      }
+
+      .day-card {
+        padding: 1.7rem;
+        margin-top: 1rem;
+      }
+
+      .day-head {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .day-index {
+        display: inline-flex;
+        align-self: flex-start;
+        padding: 0.4rem 0.72rem;
+        border-radius: 999px;
+        background: rgba(141, 89, 56, 0.1);
+        color: var(--accent);
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .day-head h2 {
+        font-size: 2.3rem;
+      }
+
+      .day-head p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .planner-note {
+        margin-top: 1rem;
+        border-radius: var(--radius-md);
+        padding: 1rem 1rem 0.95rem;
+        background: linear-gradient(180deg, rgba(41, 74, 75, 0.08), rgba(41, 74, 75, 0.04));
+        border: 1px solid rgba(41, 74, 75, 0.1);
+      }
+
+      .planner-note strong {
+        display: block;
+        margin-bottom: 0.28rem;
+      }
+
+      .timeline {
+        position: relative;
+        margin-top: 1.4rem;
+        padding-left: 1.35rem;
+        display: grid;
+        gap: 1rem;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 0.22rem;
+        top: 0.35rem;
+        bottom: 0.35rem;
+        width: 2px;
+        background: linear-gradient(180deg, rgba(141, 89, 56, 0.42), rgba(41, 74, 75, 0.2));
+      }
+
+      .stop-card {
+        position: relative;
+        padding: 1.1rem 1.15rem 1.05rem;
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(96, 79, 61, 0.08);
+      }
+
+      .stop-card::before {
+        content: "";
+        position: absolute;
+        left: -1.32rem;
+        top: 1.15rem;
+        width: 0.78rem;
+        height: 0.78rem;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 5px rgba(141, 89, 56, 0.12);
+      }
+
+      .stop-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+      }
+
+      .time {
+        font-size: 0.82rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 800;
+      }
+
+      .stop-title {
+        margin: 0.35rem 0 0;
+        font-size: 1.15rem;
+      }
+
+      .stop-copy {
+        margin: 0.45rem 0 0;
+        color: var(--muted);
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.85rem;
+      }
+
+      .tag {
+        border-radius: 999px;
+        padding: 0.42rem 0.66rem;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: rgba(41, 74, 75, 0.08);
+        color: var(--pine);
+      }
+
+      .tag.warn {
+        background: rgba(177, 122, 42, 0.12);
+        color: var(--warn);
+      }
+
+      .tag.danger {
+        background: rgba(161, 77, 70, 0.11);
+        color: var(--danger);
+      }
+
+      .tag.ok {
+        background: rgba(69, 106, 90, 0.12);
+        color: var(--ok);
+      }
+
+      .actions-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 0.95rem;
+      }
+
+      .link-chip,
+      .maps-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.7rem 0.92rem;
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: var(--text);
+        background: rgba(249, 244, 237, 0.88);
+        border: 1px solid rgba(99, 79, 57, 0.1);
+      }
+
+      .subtle-line {
+        margin-top: 0.75rem;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .option-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1.25rem;
+      }
+
+      .option-card {
+        padding: 1.15rem;
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(99, 79, 57, 0.08);
+      }
+
+      .option-card h3 {
+        margin: 0;
+        font-size: 1.2rem;
+      }
+
+      .option-card p {
+        margin: 0.55rem 0 0;
+        color: var(--muted);
+      }
+
+      .sidebar-stack {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .sidebar-card {
+        padding: 1.4rem;
+      }
+
+      .sidebar-title {
+        font-size: 2rem;
+      }
+
+      .route-cards {
+        display: grid;
+        gap: 0.8rem;
+        margin-top: 1rem;
+      }
+
+      .route-card {
+        border-radius: var(--radius-lg);
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.74);
+        border: 1px solid rgba(96, 78, 61, 0.08);
+      }
+
+      .route-card h3 {
+        margin: 0;
+        font-size: 1rem;
+      }
+
+      .route-card p {
+        margin: 0.4rem 0 0;
+        color: var(--muted);
+        font-size: 0.91rem;
+      }
+
+      .route-card a {
+        display: inline-flex;
+        margin-top: 0.75rem;
+        text-decoration: none;
+        color: var(--pine);
+        font-weight: 800;
+      }
+
+      .map-art {
+        position: relative;
+        min-height: 230px;
+        margin-top: 1rem;
+        border-radius: 24px;
+        background:
+          linear-gradient(180deg, rgba(215, 226, 224, 0.65), rgba(247, 241, 234, 0.84)),
+          radial-gradient(circle at 30% 38%, rgba(41, 74, 75, 0.12), transparent 20%),
+          radial-gradient(circle at 78% 22%, rgba(141, 89, 56, 0.12), transparent 18%);
+        overflow: hidden;
+        border: 1px solid rgba(84, 72, 61, 0.08);
+      }
+
+      .map-art::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(255, 255, 255, 0.38) 0, rgba(255, 255, 255, 0) 14%),
+          linear-gradient(135deg, rgba(41, 74, 75, 0.08) 0, rgba(41, 74, 75, 0) 44%);
+      }
+
+      .map-path {
+        position: absolute;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(141, 89, 56, 0.68), rgba(41, 74, 75, 0.62));
+        opacity: 0.82;
+      }
+
+      .map-path.route-one {
+        left: 28%;
+        top: 66%;
+        width: 38%;
+        height: 4px;
+        transform: rotate(-36deg);
+      }
+
+      .map-path.route-two {
+        left: 63%;
+        top: 43%;
+        width: 13%;
+        height: 4px;
+        transform: rotate(-16deg);
+      }
+
+      .map-path.route-three {
+        left: 68%;
+        top: 28%;
+        width: 9%;
+        height: 4px;
+        transform: rotate(6deg);
+      }
+
+      .node {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--pine);
+        box-shadow: 0 0 0 6px rgba(41, 74, 75, 0.14);
+      }
+
+      .node.ukiah {
+        left: 24%;
+        top: 71%;
+      }
+
+      .node.mendo {
+        left: 60%;
+        top: 46%;
+      }
+
+      .node.fort {
+        left: 74%;
+        top: 28%;
+        background: var(--accent);
+        box-shadow: 0 0 0 6px rgba(141, 89, 56, 0.15);
+      }
+
+      .node.redwood {
+        left: 44%;
+        top: 35%;
+      }
+
+      .map-label {
+        position: absolute;
+        padding: 0.46rem 0.7rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(96, 78, 61, 0.08);
+        font-size: 0.76rem;
+        font-weight: 800;
+      }
+
+      .map-label.ukiah {
+        left: 9%;
+        top: 75%;
+      }
+
+      .map-label.mendo {
+        left: 50%;
+        top: 52%;
+      }
+
+      .map-label.fort {
+        right: 6%;
+        top: 17%;
+      }
+
+      .map-label.redwood {
+        left: 28%;
+        top: 20%;
+      }
+
+      .compact-list {
+        display: grid;
+        gap: 0.8rem;
+        margin-top: 1rem;
+      }
+
+      .compact-item {
+        padding: 0.95rem;
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(99, 79, 57, 0.08);
+      }
+
+      .compact-item strong {
+        display: block;
+      }
+
+      .compact-item p {
+        margin: 0.42rem 0 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        margin-top: 1rem;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 680px;
+      }
+
+      th,
+      td {
+        padding: 1rem 0.9rem;
+        text-align: left;
+        border-bottom: 1px solid rgba(98, 78, 61, 0.11);
+        vertical-align: top;
+      }
+
+      th {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+      }
+
+      td {
+        font-size: 0.95rem;
+      }
+
+      .callout-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .callout {
+        padding: 1.2rem;
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.74);
+        border: 1px solid rgba(99, 79, 57, 0.08);
+      }
+
+      .callout h3 {
+        margin: 0;
+        font-size: 1.15rem;
+      }
+
+      .callout p {
+        margin: 0.5rem 0 0;
+        color: var(--muted);
+      }
+
+      .bullet-list {
+        margin: 0.85rem 0 0;
+        padding-left: 1.15rem;
+        color: var(--muted);
+      }
+
+      .bullet-list li + li {
+        margin-top: 0.45rem;
+      }
+
+      .reference-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+
+      .reference-list a {
+        display: block;
+        text-decoration: none;
+        padding: 0.9rem 1rem;
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(99, 79, 57, 0.08);
+        font-size: 0.92rem;
+        font-weight: 700;
+      }
+
+      .footer-note {
+        margin-top: 1rem;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      @media (max-width: 1100px) {
+        .hero-grid,
+        .story-grid,
+        .summary-grid,
+        .gallery,
+        .option-grid,
+        .callout-grid,
+        .reference-list {
+          grid-template-columns: 1fr;
+        }
+
+        .gallery-stack {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .topbar-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .topnav {
+          justify-content: flex-start;
+        }
+
+        .hero-copy {
+          padding: 2.1rem 1.3rem 1.5rem;
+        }
+
+        .hotel-panel {
+          padding: 1rem;
+        }
+
+        .main-wrap,
+        .hero-wrap {
+          padding-left: 0.7rem;
+          padding-right: 0.7rem;
+        }
+
+        .section-card,
+        .day-card,
+        .sidebar-card {
+          padding: 1.15rem;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+
+        .day-head h2,
+        .sidebar-title {
+          font-size: 1.8rem;
+        }
+
+        .gallery-stack {
+          grid-template-columns: 1fr;
+        }
+
+        .meta-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media print {
+        :root {
+          --card: #ffffff;
+          --bg: #ffffff;
+        }
+
+        body {
+          background: #ffffff;
+        }
+
+        body::before,
+        .topbar,
+        .hero-actions,
+        .route-card a {
+          display: none !important;
+        }
+
+        .hero {
+          box-shadow: none;
+          border: 1px solid #d8d1c7;
+        }
+
+        .hero-grid,
+        .story-grid,
+        .summary-grid,
+        .gallery,
+        .option-grid,
+        .callout-grid,
+        .reference-list {
+          grid-template-columns: 1fr !important;
+        }
+
+        .card,
+        .photo-card,
+        .hotel-card {
+          box-shadow: none;
+          break-inside: avoid;
+        }
+
+        .hero-copy,
+        .hotel-panel,
+        .day-card,
+        .sidebar-card,
+        .section-card,
+        .summary-card {
+          padding: 1rem;
+        }
+
+        .photo-card {
+          min-height: 180px;
+        }
+
+        a {
+          text-decoration: none;
+          color: inherit;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand">Mendocino Coast Plan</div>
+          <nav class="topnav">
+            <a href="#overview">Overview</a>
+            <a href="#itinerary">Itinerary</a>
+            <a href="#map-routes">Map</a>
+            <a href="#nearby">Nearby</a>
+            <a href="#prep">Prep</a>
+            <button type="button" id="print-button">Print / Save PDF</button>
+            <a class="lang-link is-active" href="index.html" aria-current="page">EN</a>
+            <a class="lang-link" href="index-zh.html" lang="zh-CN">中文</a>
+          </nav>
+        </div>
+      </header>
+
+      <div class="hero-wrap">
+        <section class="hero">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div>
+                <p class="eyebrow">Saturday, May 23, 2026 - Monday, May 25, 2026</p>
+                <h1>Ukiah basecamp, Mendocino coast, and one clean checkout-day choice.</h1>
+                <p class="hero-subhead">
+                  A polished one-page plan built around your confirmed Ukiah stay: arrive gently, spend one
+                  flagship day on the Mendocino coast, then choose either a calm monastery-and-wine finale or
+                  a redwood morning before heading home.
+                </p>
+              </div>
+
+              <div class="pill-row">
+                <span class="pill">2 nights at Holiday Inn Express &amp; Suites Ukiah</span>
+                <span class="pill">Memorial Day weekend pacing</span>
+                <span class="pill">Mobile friendly and printable</span>
+                <span class="pill">Clear drive flow</span>
+              </div>
+
+              <div class="hero-actions">
+                <a class="button" href="#itinerary">Open the itinerary</a>
+                <a
+                  class="button-secondary"
+                  href="https://www.google.com/maps/dir/?api=1&amp;origin=1270+Airport+Park+Blvd,+Ukiah,+CA+95482&amp;destination=24100+MacKerricher+Park+Road,+Fort+Bragg,+CA+95437&amp;waypoints=735+Main+Street,+Mendocino,+CA+95460%7C12301+North+Highway+1,+Mendocino,+CA+95460%7C13800+Point+Cabrillo+Drive,+Mendocino,+CA+95460%7C18220+North+Highway+1,+Fort+Bragg,+CA+95437%7C32096+North+Harbor+Drive,+Fort+Bragg,+CA+95437%7CElm+St+%26+Old+Haul+Rd,+Fort+Bragg,+CA+95437"
+                  target="_blank"
+                  rel="noreferrer"
+                  >Open Day 2 coast route</a
+                >
+                <a class="button-secondary" href="#map-routes">See map links</a>
+              </div>
+            </div>
+
+            <div class="hotel-panel">
+              <div class="hotel-card">
+                <p class="hotel-label">Confirmed stay</p>
+                <h2 class="hotel-name">Holiday Inn Express &amp; Suites Ukiah</h2>
+                <p>1270 Airport Park Blvd., Ukiah, California 95482 United States</p>
+                <p><strong>Dates:</strong> May 23-25, 2026</p>
+                <p><strong>Reservations:</strong> 1-888-465-4329</p>
+                <p><strong>Front Desk:</strong> 1-707-462-1514</p>
+                <p><strong>Check-in:</strong> 3:00 pm</p>
+                <p><strong>Check-out:</strong> 11:00 am</p>
+
+                <div class="meta-grid">
+                  <div class="meta-box">
+                    <strong>Trip strategy</strong>
+                    5/23 becomes a real drive-in day from the South Bay with an Emeryville waterfront-brunch cluster
+                    and an early Mendocino dinner window, 5/24 stays the full coast day, and 5/25 turns into an
+                    active return day instead of a dead buffer day.
+                  </div>
+                  <div class="meta-box">
+                    <strong>Driving style</strong>
+                    Saturday is a through-route into Mendocino before a late Ukiah check-in; Sunday and Monday use
+                    the hotel as the anchor.
+                  </div>
+                  <div class="meta-box">
+                    <strong>Planning caution</strong>
+                    Memorial Day weekend means earlier departures, tighter parking, and more restaurant pressure.
+                  </div>
+                  <div class="meta-box">
+                    <strong>Weather mood</strong>
+                    Expect sunny inland moments, cool coast wind, and a layer-friendly packing list.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <main class="main-wrap">
+        <section id="overview" class="summary-grid">
+          <article class="summary-card card">
+            <h2>Trip shape</h2>
+            <p>
+              One scenic drive-in day with Emeryville bay views, brunch, and an early Mendocino dinner strategy, one
+              premium Mendocino coast day, and one active checkout day keeps the structure strong without losing your
+              new Saturday priority.
+            </p>
+            <div class="stat-line">
+              <span class="stat-pill">Day 1: South Bay to Mendocino dinner</span>
+              <span class="stat-pill">Day 2: coast flagship</span>
+              <span class="stat-pill">Day 3: choose A or B</span>
+            </div>
+          </article>
+
+          <article class="summary-card card">
+            <h2>Key drive times</h2>
+            <p>
+              The most important timing to protect is Saturday: South Bay to Emeryville first, then Emeryville to
+              Mendocino before the early dinner window. Sunday is easier once you are already based in Ukiah.
+            </p>
+            <div class="stat-line">
+              <span class="stat-pill">2900 Hearth to Shellmound: about 79 min</span>
+              <span class="stat-pill">Shellmound to Mendocino: about 217 min</span>
+              <span class="stat-pill">Ukiah to Headlands: about 79 min</span>
+              <span class="stat-pill">Day 2 coast chain: about 206 min driving</span>
+            </div>
+          </article>
+
+          <article class="summary-card card">
+            <h2>Weather snapshot</h2>
+            <p>
+              The planning notes showed Saturday around 15 C / 7 C and Sunday around 16 C / 9 C with mostly
+              sunny conditions. Treat this as a planning snapshot only and recheck 48 hours before departure.
+            </p>
+            <div class="stat-line">
+              <span class="stat-pill">Coast windbreaker</span>
+              <span class="stat-pill">Sun + layers</span>
+              <span class="stat-pill">Good walking shoes</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="gallery">
+          <figure class="photo-card gallery-main">
+            <img
+              src="https://images.squarespace-cdn.com/content/v1/627ed0e5a22a9f195e6a3b09/1654631650248-XQW9HVTK7G3Z01P739KR/Mendocino_Headlands_IMG_2130.jpg"
+              alt="Mendocino Headlands cliffs and ocean"
+            />
+            <figcaption>Mendocino Headlands sets the tone for the whole coast day: cliffs, sea air, and slow walks with a camera in hand.</figcaption>
+          </figure>
+
+          <div class="gallery-stack">
+            <figure class="photo-card">
+              <img
+                src="https://www.tripsavvy.com/thmb/j0SWUZeyklgAs9LFedpSK1ZpC1k%3D/1500x0/filters%3Ano_upscale%28%29%3Amax_bytes%28150000%29%3Astrip_icc%28%29/point-cabrillo-lighthouse-in-mendocino-520719270-5807b9c85f9b5805c2c9b43e.jpg"
+                alt="Point Cabrillo lighthouse"
+              />
+              <figcaption>Point Cabrillo is your best lighthouse-and-bluffs photo stop.</figcaption>
+            </figure>
+
+            <figure class="photo-card">
+              <img
+                src="https://media.california.com/media/_versions_jpg/articles/shutterstock_1266786478__3872x2592____v1222x580__.jpg"
+                alt="Fort Bragg coast scenery"
+              />
+              <figcaption>Fort Bragg gives you the harbor, Glass Beach, and the optional seal-and-tide-pool extension at MacKerricher.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <div class="story-grid">
+          <div>
+            <section id="itinerary" class="section-card card">
+              <p class="section-kicker">Day-by-day itinerary</p>
+              <h2 class="section-title">Clear timing from morning departure to evening return.</h2>
+              <p class="section-copy">
+                Saturday is now built around an early Mendocino dinner plan with backups, Sunday is the full coast
+                sightseeing day, and Monday stays as a simple choose-one ending. Each block below shows stop time and
+                drive time.
+              </p>
+            </section>
+
+            <article class="day-card card">
+              <div class="day-head">
+                <span class="day-index">Day 1</span>
+                <h2>Saturday, May 23, 2026 - South Bay departure, Emeryville brunch cluster, Mendocino dinner strategy, late Ukiah check-in</h2>
+                <p>
+                  Saturday is no longer the soft Ukiah-local day. It is now a richer deadline-driven transfer day:
+                  leave the South Bay in the morning, use the Shellmound / Emeryville waterfront area for views and
+                  brunch, add one polished wine-country stretch stop if traffic behaves, and still protect an early
+                  arrival in Mendocino so you can try Luna first without losing the ability to pivot to backup dinner
+                  plans before finishing the night at the Ukiah hotel.
+                </p>
+              </div>
+
+              <div class="planner-note">
+                <strong>Saturday timing</strong>
+                These Saturday estimates now use <strong>2900 Hearth Pl, Santa Clara</strong> as the South Bay anchor
+                because it is the only exact Bay Area home address in your notes. The drive to
+                <strong>6251 Shellmound St, Emeryville</strong> is about 79 minutes, the direct drive from Shellmound
+                to Mendocino village is about 217 minutes, and Mendocino to the Ukiah hotel is about 79 minutes. If
+                you keep the optional Healdsburg Plaza stop, the clean version is to finish brunch and leave Emeryville
+                by about <strong>11:00 am</strong>. If you want the strongest no-reservation dinner odds, treat
+                <strong>10:45 am - 11:00 am</strong> as the real leave-Emeryville window and cut Healdsburg first if
+                traffic is already growing.
+              </div>
+
+              <div class="timeline">
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">8:00 am - 9:20 am | 2900 Hearth Pl -> 6251 Shellmound St | drive about 79 min</span>
+                  </div>
+                  <h3 class="stop-title">Leave Santa Clara / South Bay for the Emeryville Shellmound anchor</h3>
+                  <p class="stop-copy">
+                    Because this is Memorial Day weekend and Saturday traffic can stack up through the Bay Area and
+                    northbound approach roads, the best version of this day still starts earlier than a casual weekend
+                    departure. Your new anchor is the more useful
+                    <strong>6251 Shellmound St</strong> pocket in Emeryville, right next to Bay Street, Public Market,
+                    and the short bayfront detour.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Drive</span>
+                    <span class="tag warn">Holiday traffic</span>
+                    <span class="tag">Emeryville anchor</span>
+                  </div>
+                  <div class="actions-row">
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/dir/?api=1&amp;origin=2900+Hearth+Pl,+Santa+Clara,+CA+95051&amp;destination=6251+Shellmound+St,+Emeryville,+CA+94608"
+                      target="_blank"
+                      rel="noreferrer"
+                      >South Bay to Shellmound</a
+                    >
+                  </div>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">9:25 am - 9:50 am | Shellmound -> Marina Park about 5 min | stay about 25 min</span>
+                  </div>
+                  <h3 class="stop-title">Quick famous waterfront stop: Emeryville Marina Park</h3>
+                  <p class="stop-copy">
+                    This is the cleanest Day 1 upgrade that adds actual scenery without breaking the route.
+                    Emeryville's official park page specifically calls out the
+                    <strong>view of San Francisco and the Golden Gate Bridge</strong>, so this works as a short,
+                    high-value photo stop before brunch instead of another generic parking-lot meal break.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Viewpoint</span>
+                    <span class="tag">Bayfront</span>
+                    <span class="tag ok">Low detour</span>
+                  </div>
+                  <div class="actions-row">
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=3300+Powell+Street,+Emeryville,+CA+94608"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Marina Park map</a
+                    >
+                    <a
+                      class="link-chip"
+                      href="https://www.emeryville.org/Recreation/City-Parks/Marina-Park?lang_update=639134653377366205"
+                      target="_blank"
+                      rel="noreferrer"
+                      >City park details</a
+                    >
+                  </div>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">10:00 am - 11:05 am | Marina Park -> brunch area about 5 min | stay about 65 min</span>
+                  </div>
+                  <h3 class="stop-title">Best brunch cluster near 6251 Shellmound St</h3>
+                  <p class="stop-copy">
+                    This is where the new Day 1 gets much better. For the best all-around brunch that still protects
+                    the afternoon drive, the strongest pick is <strong>Doyle Street Cafe</strong> at
+                    <strong>5515 Doyle Street</strong>: its official site says it serves breakfast, brunch, and lunch
+                    daily from <strong>8:30 am - 2:00 pm</strong>. The clearest Doyle orders are the
+                    <strong>Miguel Moraga omelette</strong>, the
+                    <strong>Doyle Street omelette</strong>, or pancakes / French toast if you want a sweeter start.
+                    If you want the fastest option, use
+                    <strong>Peregrine Cafe</strong> at <strong>5800 Shellmound</strong>, which is practically on top of
+                    your anchor and currently lists <strong>Wednesday-Saturday 8:00 am - 2:00 pm</strong>; it is the
+                    quick-and-fun stop for <strong>beignets</strong> and <strong>poutine</strong>. Later, heavier
+                    options like <strong>Flores</strong>, <strong>Honor</strong>, and <strong>Fogo</strong> work best
+                    only if you skip the Healdsburg stretch stop and drive north right after eating. At Flores, the
+                    most useful current picks are <strong>quesabirria</strong>, <strong>squash-blossom quesadilla</strong>,
+                    or <strong>chorizo scramble tacos</strong>. At Honor, think
+                    <strong>lemon ricotta beignets</strong>, <strong>eggs benedict</strong>, or
+                    <strong>chicken and waffles</strong>. At Fogo, brunch is more of an experience meal:
+                    <strong>Market Table &amp; Feijoada Bar</strong>, made-to-order omelets, Belgian waffles,
+                    braised beef rib hash, and fire-roasted cuts if you want a bigger sit-down.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Food</span>
+                    <span class="tag">Brunch</span>
+                    <span class="tag ok">Best pick: Doyle</span>
+                  </div>
+                  <div class="actions-row">
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=5515+Doyle+Street,+Emeryville,+CA+94608"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Doyle Street Cafe</a
+                    >
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=5800+Shellmound+St,+Emeryville,+CA+94608"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Peregrine</a
+                    >
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=5614+Bay+St,+Ste+244,+Emeryville,+CA+94608"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Flores</a
+                    >
+                    <a
+                      class="link-chip"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=1411+Powell+Street,+Emeryville,+CA+94608"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Honor</a
+                    >
+                    <a
+                      class="link-chip"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=5633+Bay+Street,+Emeryville,+CA+94608"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Fogo</a
+                    >
+                  </div>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">11:05 am - 1:15 pm | Emeryville -> Healdsburg Plaza | drive about 129 min</span>
+                  </div>
+                  <h3 class="stop-title">Northbound wine-country leg</h3>
+                  <p class="stop-copy">
+                    This is the longest daytime segment, but it feels much less dry once you give it a real midpoint.
+                    The goal is not to turn Saturday into winery-hopping; it is to break up the highway with one
+                    elegant, famous Sonoma stop before the final push to Mendocino.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Drive</span>
+                    <span class="tag">Wine country</span>
+                    <span class="tag warn">Cut first if traffic grows</span>
+                  </div>
+                  <div class="actions-row">
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/dir/?api=1&amp;origin=6251+Shellmound+St,+Emeryville,+CA+94608&amp;destination=Matheson+Street+and+Healdsburg+Avenue,+Healdsburg,+CA+95448"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Shellmound to Healdsburg</a
+                    >
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=210+Lakeville+Street,+Petaluma,+CA+94952"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Downtown Petaluma</a
+                    >
+                    <a
+                      class="link-chip"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=7510+Pt.+Reyes-Petaluma+Rd,+Petaluma,+CA+94952"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Marin French Cheese</a
+                    >
+                  </div>
+                  <p class="subtle-line">
+                    If you want a break before Healdsburg, the best low-detour swaps are
+                    <strong>Downtown Petaluma</strong> for shopping and old-town strolling, or
+                    <strong>Marin French Cheese Co.</strong> for a famous cheese-and-pond stop. Choose one, not both.
+                  </p>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">1:15 pm - 1:45 pm | Healdsburg Plaza | stay about 30 min</span>
+                  </div>
+                  <h3 class="stop-title">Optional famous stop: Healdsburg Plaza</h3>
+                  <p class="stop-copy">
+                    This is the best Day 1 add-on north of Emeryville. The City of Healdsburg describes the plaza as
+                    the heart of downtown, and Sonoma County Tourism describes Healdsburg as a wine-and-food epicenter
+                    centered around its charming plaza. Use it as a stretch, coffee, and quick-town-square stop, not a
+                    long sit-down. If Saturday traffic is running ugly, cut this first and drive straight to Mendocino.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Viewpoint</span>
+                    <span class="tag">Town square</span>
+                    <span class="tag">Optional</span>
+                  </div>
+                  <div class="actions-row">
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=Matheson+Street+and+Healdsburg+Avenue,+Healdsburg,+CA+95448"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Healdsburg Plaza map</a
+                    >
+                    <a
+                      class="link-chip"
+                      href="https://healdsburg.gov/facilities/facility/details/Healdsburg-Plaza-12"
+                      target="_blank"
+                      rel="noreferrer"
+                      >City plaza info</a
+                    >
+                  </div>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">1:45 pm - 4:10 pm | Healdsburg -> Mendocino village | drive about 145 min</span>
+                  </div>
+                  <h3 class="stop-title">Final push to Mendocino with a real dinner window</h3>
+                  <p class="stop-copy">
+                    Once you leave Healdsburg, the only job is to protect the early dinner window in Mendocino.
+                    Without a Luna reservation, getting into town around 4:25 pm - 4:35 pm is much stronger than
+                    arriving right at 5. That gives you time to park once, walk the village, try Luna first, and
+                    still pivot quickly if the wait looks wrong for your evening. If you skip Healdsburg, the direct
+                    Shellmound-to-Mendocino leg is about 217 minutes and gives you even more cushion.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Drive</span>
+                    <span class="tag ok">Dinner window preserved</span>
+                    <span class="tag">Scenic transfer</span>
+                  </div>
+                  <div class="actions-row">
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/dir/?api=1&amp;origin=Matheson+Street+and+Healdsburg+Avenue,+Healdsburg,+CA+95448&amp;destination=955+Ukiah+Street,+Mendocino,+CA+95460"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Healdsburg to Mendocino</a
+                    >
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=14077+Highway+128,+Boonville,+CA+95415"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Boonville General Store</a
+                    >
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=17700+Boonville+Rd,+Boonville,+CA+95415"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Anderson Valley Brewing</a
+                    >
+                    <a
+                      class="link-chip"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=5601+Highway+128,+Philo,+CA+95466"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Navarro Vineyards</a
+                    >
+                  </div>
+                  <p class="subtle-line">
+                    If the direct run still feels too long, the best Anderson Valley personality stop is
+                    <strong>Boonville General Store</strong> for baked goods, coffee, and shopping. For a more liquid
+                    break, use <strong>Anderson Valley Brewing</strong> or <strong>Navarro Vineyards</strong>. Pick at
+                    most one and keep it to about 15-25 minutes.
+                  </p>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">4:10 pm - 5:10 pm | arrive Mendocino, park, choose dinner plan | about 79 min to Ukiah after dinner</span>
+                  </div>
+                  <h3 class="stop-title">Mendocino dinner window: Luna first, then pivot fast if needed</h3>
+                  <p class="stop-copy">
+                    You do not currently have a Luna reservation, so the strategy changes. Luna's official site says
+                    <strong>bar walk-ins begin at 5 pm</strong> and regular <strong>walk-ins are accepted from 8 pm
+                    on</strong>. For a Memorial Day weekend Saturday, the practical move is to reach Mendocino by about
+                    <strong>4:30 pm</strong>, try Luna first, and if you do not get an immediate bar seat or a clear
+                    near-term path by about <strong>5:10 pm</strong>, pivot to dinner elsewhere in the village instead
+                    of burning the whole evening waiting. If you do land at Luna, the menu is strongest on the house-made
+                    pasta side: <strong>spaghetti carbonara</strong>, <strong>tortelli al funghi porcini</strong>,
+                    <strong>cappellacci alla zucca</strong>, or <strong>cioppino</strong>, then
+                    <strong>cannoli</strong> or <strong>crema romagnola</strong> for dessert. The strongest same-area backups are
+                    <strong>Trillium</strong> for a polished dinner room with some first-come outdoor tables,
+                    <strong>Cafe Beaujolais</strong> for a more formal dinner if anything is open, and
+                    <strong>Mendocino Cafe</strong> for a reliable village fallback. After dinner, expect about
+                    79 minutes back to the Holiday Inn in Ukiah, so a reasonable hotel arrival is around
+                    8:30 pm to 9:15 pm depending on where you eat and how long dinner runs.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Food</span>
+                    <span class="tag ok">Luna first-choice</span>
+                    <span class="tag">Backup plan ready</span>
+                    <span class="tag">Hotel</span>
+                  </div>
+                  <div class="actions-row">
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=955+Ukiah+Street,+Mendocino,+CA+95460"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Luna map</a
+                    >
+                    <a
+                      class="maps-link"
+                      href="https://www.lunatrattoria.com/faqs"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Luna walk-in policy</a
+                    >
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=10390+Kasten+Street,+Mendocino,+CA+95460"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Trillium map</a
+                    >
+                    <a
+                      class="link-chip"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=961+Ukiah+Street,+Mendocino,+CA+95460"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Cafe Beaujolais map</a
+                    >
+                    <a
+                      class="link-chip"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=10451+Lansing+Street,+Mendocino,+CA+95460"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Mendocino Cafe map</a
+                    >
+                    <a
+                      class="link-chip"
+                      href="https://www.google.com/maps/dir/?api=1&amp;origin=Mendocino,+CA+95460&amp;destination=1270+Airport+Park+Blvd,+Ukiah,+CA+95482"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Mendocino to hotel</a
+                    >
+                  </div>
+                  <p class="subtle-line">
+                    Backup food reads: <strong>Trillium</strong> is the garden-fresh, local-ingredient dinner room for
+                    dishes like the <strong>Point Reyes blue cheese salad</strong>,
+                    <strong>vegetable gnocchi</strong>, or <strong>grilled local black cod</strong>.
+                    <strong>Cafe Beaujolais</strong> is the more seasonal French-Californian room, where recent official
+                    menus highlighted <strong>pan-seared halibut</strong>,
+                    <strong>wild Mendocino mushroom gnocchi</strong>, and
+                    <strong>slow-braised pork cheek risotto</strong>. <strong>Mendocino Cafe</strong> is the easiest
+                    no-fuss fallback for <strong>award-winning clam chowder</strong>,
+                    <strong>crab cake sandwich</strong>, or a <strong>blackened rockfish sandwich</strong>.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="day-card card">
+              <div class="day-head">
+                <span class="day-index">Day 2</span>
+                <h2>Sunday, May 24, 2026 - Mendocino coast main day</h2>
+                <p>
+                  This is the highest-value day of the trip. Leave early, keep the hotel as the morning anchor,
+                  and use one northbound coastal chain so the scenic stops feel deliberate rather than scattered.
+                </p>
+              </div>
+
+              <div class="planner-note">
+                <strong>Sunday order</strong>
+                Start in Mendocino village, then move north step by step: Headlands, Russian Gulch, Point Cabrillo,
+                Botanical Gardens, Noyo Harbor, Glass Beach, and MacKerricher. If the day starts feeling long, cut the
+                Gardens or shorten the Fort Bragg block.
+              </div>
+
+              <div class="timeline">
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">8:00 am - 9:20 am | Ukiah -> Mendocino Headlands | drive about 79 min</span>
+                  </div>
+                  <h3 class="stop-title">Depart Ukiah after a QuickMap / road-condition check</h3>
+                  <p class="stop-copy">
+                    Keep your original caution here. Before you leave, check Caltrans QuickMap and highway
+                    conditions for SR-20, SR-128, and Highway 1. The plain drive estimate is about 79 minutes and can
+                    stretch with traffic, work zones, or weather.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Drive</span>
+                    <span class="tag warn">Holiday traffic</span>
+                    <span class="tag warn">Estimate only</span>
+                  </div>
+                  <div class="actions-row">
+                    <a class="maps-link" href="https://quickmap.dot.ca.gov/" target="_blank" rel="noreferrer">Open QuickMap</a>
+                  </div>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">9:20 am - 10:45 am | stay about 85 min</span>
+                  </div>
+                  <h3 class="stop-title">Mendocino Headlands State Park</h3>
+                  <p class="stop-copy">
+                    This stays a must-do. It is still the most iconic Mendocino bluff walk in your notes:
+                    dramatic cliffs, sea-carved edges, and a classic village-side start. California State Parks
+                    lists it as day-use only, so this is an ideal first stop while parking is still manageable.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Viewpoint</span>
+                    <span class="tag">Walk</span>
+                    <span class="tag ok">Must go</span>
+                  </div>
+                  <div class="actions-row">
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=735+Main+Street,+Mendocino,+CA+95460"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Google Maps</a
+                    >
+                  </div>
+                  <p class="subtle-line">
+                    <strong>The Arch photo note:</strong> your shared creator guide says the best color and face light
+                    were around <strong>12:30 pm</strong>, with blue water and cleaner sun angle. This current itinerary
+                    keeps Headlands earlier for easier parking and flow. If <strong>The Arch</strong> is the real goal,
+                    slide this stop later and accept the tradeoff of harder village parking.
+                  </p>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">Headlands photo tactic | optional extra focus inside the same stop</span>
+                  </div>
+                  <h3 class="stop-title">The Arch: how to split model and photographer</h3>
+                  <p class="stop-copy">
+                    This is the practical shot guide you wanted saved into the plan. When the dirt road reaches the
+                    coast and splits, the <strong>model goes left</strong> and the <strong>photographer goes right</strong>.
+                    On the model side, stay on the right edge of the left-hand side area and look for the slightly
+                    hidden small dirt-path entrance; follow that path down to the top of the arch. The arch is fairly
+                    wide, but it is still sand-and-gravel ground with big wind, so this is the place for
+                    <strong>grippy sneakers</strong>, simpler hair, and lighter colors if you want cleaner photos.
+                    The photographer needs to keep walking all the way to the end of the dirt road, otherwise the
+                    person reads too small or the arch composition feels incomplete.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Photo</span>
+                    <span class="tag">The Arch</span>
+                    <span class="tag ok">Saved guide</span>
+                  </div>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">10:45 am - 12:15 pm | Headlands -> village about 5 min | stay about 90 min</span>
+                  </div>
+                  <h3 class="stop-title">Mendocino Village lunch and browse</h3>
+                  <p class="stop-copy">
+                    Keep the village lunch exactly where you wanted it, immediately after the Headlands walk.
+                    One important live detail changed the recommendation mix: Trillium's official May 2026 site
+                    says lunch is Friday and Saturday only, so it is not the right Sunday lunch anchor. For this
+                    Sunday, shift to Mendocino Cafe, another village cafe, or Fog Eater's Sunday brunch window,
+                    then keep Trillium as a backup dinner idea on another trip. The most reliable Mendocino Cafe calls
+                    are the <strong>award-winning clam chowder</strong>, <strong>crab cake sandwich</strong>,
+                    <strong>blackened rockfish sandwich</strong>, or <strong>steamed clams and mussels</strong> if you
+                    want something more coastal. If you want the more distinctive village detour,
+                    <strong>Fog Eater</strong> is the fully vegetarian / vegan-friendly room with
+                    <strong>corn bread French toast</strong> as the standout Sunday brunch order.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Food</span>
+                    <span class="tag">Village</span>
+                    <span class="tag warn">Trillium Sunday lunch not ideal</span>
+                  </div>
+                  <div class="actions-row">
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=735+Main+Street,+Mendocino,+CA+95460"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Village anchor map</a
+                    >
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=10451+Lansing+Street,+Mendocino,+CA+95460"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Mendocino Cafe map</a
+                    >
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=45104+Main+Street,+Mendocino,+CA+95460"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Fog Eater brunch</a
+                    >
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=10390+Kasten+Street,+Mendocino,+CA+95460"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Trillium map</a
+                    >
+                  </div>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">12:25 pm - 1:25 pm | village -> Russian Gulch about 5 min | stay about 60 min</span>
+                  </div>
+                  <h3 class="stop-title">Russian Gulch State Park</h3>
+                  <p class="stop-copy">
+                    This is the clean next stop after the village. Use the fast version if you want the bridge,
+                    headlands, and Devil's Punchbowl / sinkhole feel without blowing up the day. If you switch to
+                    the waterfall trail, treat it as a half-day branch and expect to compress later stops.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Viewpoint</span>
+                    <span class="tag">Bridge</span>
+                    <span class="tag warn">Longer hike optional</span>
+                  </div>
+                  <div class="actions-row">
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=12301+North+Highway+1,+Mendocino,+CA+95460"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Google Maps</a
+                    >
+                  </div>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">1:35 pm - 2:35 pm | Russian Gulch -> Point Cabrillo about 6 min | stay about 60 min</span>
+                  </div>
+                  <h3 class="stop-title">Point Cabrillo Light Station</h3>
+                  <p class="stop-copy">
+                    Another keeper from the original plan. Current site details are helpful here: the grounds are
+                    open sunrise to sunset, the museums and gift shop are open daily 11:00 am - 4:00 pm, and the
+                    map link below uses the upper parking entrance on Point Cabrillo Drive because that is the more
+                    reliable Google Maps target. The walk from that lot to the lighthouse is about half a mile. This
+                    is one of the strongest photo stops of the trip.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Viewpoint</span>
+                    <span class="tag">Lighthouse</span>
+                    <span class="tag ok">Photo stop</span>
+                  </div>
+                  <div class="actions-row">
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=13800+Point+Cabrillo+Drive,+Mendocino,+CA+95460"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Google Maps</a
+                    >
+                  </div>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">2:50 pm - 3:50 pm | Point Cabrillo -> Gardens about 5 min | stay about 60 min</span>
+                  </div>
+                  <h3 class="stop-title">Optional add-on: Mendocino Coast Botanical Gardens</h3>
+                  <p class="stop-copy">
+                    This is the strongest online-search addition to your original plan. The Gardens are just south
+                    of Fort Bragg, officially open 9:00 am - 5:00 pm daily in late May, and they fit naturally
+                    into the northbound flow. If you want flowers, bluff paths, and an elegant slower hour, keep
+                    this in. If you want more tide-pool time later, this is the cleanest cut.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Optional</span>
+                    <span class="tag">Garden</span>
+                    <span class="tag">Walk</span>
+                  </div>
+                  <div class="actions-row">
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=18220+North+Highway+1,+Fort+Bragg,+CA+95437"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Google Maps</a
+                    >
+                    <a
+                      class="maps-link"
+                      href="https://www.gardenbythesea.org/"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Official site</a
+                    >
+                  </div>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">4:05 pm - 5:15 pm | Gardens -> Noyo Harbor about 6 min | meal stop about 70 min</span>
+                  </div>
+                  <h3 class="stop-title">Princess Seafood at Noyo Harbor</h3>
+                  <p class="stop-copy">
+                    For a clear default timeline, put Princess Seafood here as a late lunch or early dinner instead
+                    of saving it until the very end. That keeps the day moving north in one direction and makes the
+                    drive home simpler. The tourism listing still notes Tuesday / Wednesday closure, so verify same-day
+                    hours before you build the whole evening around it. The biggest food reason to stop is that their
+                    seafood comes through their own boat-and-market operation. At the restaurant, use the
+                    <strong>daily specials board</strong> and the freshest catch first. If anyone ends up ducking into
+                    the nearby Princess market &amp; deli instead, Visit Mendocino specifically calls out
+                    <strong>grilled oysters</strong>, <strong>chowder</strong>, and <strong>crab rolls</strong>.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Food</span>
+                    <span class="tag">Harbor</span>
+                    <span class="tag ok">Best default order</span>
+                  </div>
+                  <div class="actions-row">
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=32096+North+Harbor+Drive,+Fort+Bragg,+CA+95437"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Restaurant map</a
+                    >
+                  </div>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">5:25 pm - 5:55 pm | Noyo Harbor -> Glass Beach about 5 min | stay about 30 min</span>
+                  </div>
+                  <h3 class="stop-title">Glass Beach quick photo stop</h3>
+                  <p class="stop-copy">
+                    Keep this one short and simple. Walk down, take photos, look around, and leave the sea glass where
+                    it is. This works best as a 20-30 minute stop instead of a long linger.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Viewpoint</span>
+                    <span class="tag">Beach</span>
+                    <span class="tag warn">Short stop</span>
+                  </div>
+                  <div class="actions-row">
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=Elm+St+%26+Old+Haul+Rd,+Fort+Bragg,+CA+95437"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Glass Beach</a
+                    >
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=24100+MacKerricher+Park+Road,+Fort+Bragg,+CA+95437"
+                      target="_blank"
+                      rel="noreferrer"
+                      >MacKerricher</a
+                    >
+                  </div>
+                </div>
+
+                <div class="stop-card">
+                  <div class="stop-top">
+                    <span class="time">6:05 pm - 6:45 pm | Glass Beach -> MacKerricher about 6 min | stay about 40 min</span>
+                  </div>
+                  <h3 class="stop-title">MacKerricher State Park if you still have energy</h3>
+                  <p class="stop-copy">
+                    This is the right final stop if you still want more coast after dinner. If everyone is tired,
+                    skip this and start the drive back earlier. If you do stop, keep it focused on a short bluff,
+                    beach, or seal-view look instead of turning it into another long walk. This is also the clearest
+                    <strong>tide-pool stop</strong> in the current list, so if someone specifically wants
+                    <strong>Mendocino tide pools</strong>, this is where the plan already points you.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Viewpoint</span>
+                    <span class="tag">Wildlife</span>
+                    <span class="tag">Tide pools</span>
+                    <span class="tag">Optional</span>
+                  </div>
+                  <div class="actions-row">
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=24100+MacKerricher+Park+Road,+Fort+Bragg,+CA+95437"
+                      target="_blank"
+                      rel="noreferrer"
+                      >MacKerricher map</a
+                    >
+                    <a
+                      class="link-chip"
+                      href="https://www.google.com/maps/dir/?api=1&amp;origin=24100+MacKerricher+Park+Road,+Fort+Bragg,+CA+95437&amp;destination=1270+Airport+Park+Blvd,+Ukiah,+CA+95482"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Back to Ukiah: about 94 min</a
+                    >
+                  </div>
+                  <p class="subtle-line">
+                    If you skip MacKerricher and leave from Princess Seafood instead, the drive back to Ukiah is about
+                    88 minutes. If someone truly needs one last inland break, make it a quick Willits stop such as
+                    <strong>Mariposa Market</strong> for snacks or the <strong>Skunk Train depot</strong> area for a
+                    fast stretch. If you ever decide to turn Willits into a real stop instead of a break, the
+                    <strong>Skunk Train</strong> is worth treating as an actual ticketed forest activity instead of a
+                    roadside add-on: there are roughly <strong>1-hour</strong> and <strong>2-hour</strong> ride
+                    versions, the train heads into the woods, and the whole setup is much more family-friendly than a
+                    random stop. The depot also sits in a small-town center with shops, cafes, and a bookstore, so it
+                    can fill a gentle afternoon if you plan for it on purpose.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="day-card card">
+              <div class="day-head">
+                <span class="day-index">Day 3</span>
+                <h2>Monday, May 25, 2026 - Ukiah local stops, return to Santa Clara, then SJC</h2>
+                <p>
+                  Monday is no longer a rush-straight-home day. Using your latest rule, this plan keeps a real Ukiah
+                  activity block in the morning and early afternoon, then returns to
+                  <strong>2900 Hearth Pl, Santa Clara</strong> before reaching SJC around <strong>7:00 pm</strong>.
+                </p>
+              </div>
+
+              <div class="option-grid">
+                <section class="option-card">
+                  <h3>Default plan - active Monday without obvious backtracking</h3>
+                  <p>
+                    This is now the main Monday version: keep the stops local to Ukiah, avoid the redwood detour,
+                    and use the longer airport window for a calm final day instead of idle waiting.
+                  </p>
+                  <ul class="bullet-list">
+                    <li>9:00 am - 9:30 am: Check out and load the car.</li>
+                    <li>9:35 am - 10:20 am: Ukiah downtown / Grace Hudson area. Hotel to downtown is about 5 minutes; since the museum is closed Monday, use this as a coffee-and-walk block instead of an interior museum visit.</li>
+                    <li>10:30 am - 11:30 am: Lake Mendocino. Downtown to the lake is about 6 minutes; keep it to a one-hour lakeside walk or scenic break.</li>
+                    <li>11:40 am - 1:10 pm: City of Ten Thousand Buddhas. Lake Mendocino to the campus is about 8 minutes; this is the best main Monday stop, and it can also cover lunch if the vegetarian dining hall timing works.</li>
+                    <li>1:10 pm - 4:45 pm: Drive from City of Ten Thousand Buddhas to 2900 Hearth Pl, Santa Clara. Planning estimate is about 211 minutes.</li>
+                    <li>4:45 pm - 6:30 pm: Stop at home to reset, drop things off, eat, and keep a holiday-traffic buffer.</li>
+                    <li>6:30 pm - 7:00 pm: Leave for SJC and arrive around 7:00 pm.</li>
+                  </ul>
+                  <div class="tags">
+                    <span class="tag">Activity day</span>
+                    <span class="tag">Return</span>
+                    <span class="tag">Home stop</span>
+                    <span class="tag ok">Best fit for your latest timing</span>
+                  </div>
+                  <div class="actions-row">
+                    <a
+                      class="link-chip"
+                      href="https://www.google.com/maps/dir/?api=1&amp;origin=1270+Airport+Park+Blvd,+Ukiah,+CA+95482&amp;destination=1701+Airport+Blvd,+San+Jose,+CA+95110&amp;waypoints=431+South+Main+Street,+Ukiah,+CA+95482%7C1160+Lake+Mendocino+Drive,+Ukiah,+CA+95482%7C4951+Bodhi+Way,+Ukiah,+CA+95482%7C2900+Hearth+Pl,+Santa+Clara,+CA+95051"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Open activity route</a
+                    >
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=Matheson+Street+and+Healdsburg+Avenue,+Healdsburg,+CA+95448"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Healdsburg Plaza</a
+                    >
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=210+Lakeville+Street,+Petaluma,+CA+94952"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Downtown Petaluma</a
+                    >
+                    <a
+                      class="link-chip"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=7510+Pt.+Reyes-Petaluma+Rd,+Petaluma,+CA+94952"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Marin French Cheese</a
+                    >
+                  </div>
+                  <p class="subtle-line">
+                    This version uses only short Ukiah-area transfers before the long southbound drive, so it adds
+                    real activity without turning Monday into another big excursion day. If you still want to break the
+                    long southbound leg, choose only one famous stop: Healdsburg for the cleanest town-square stroll,
+                    Downtown Petaluma for shopping, or Marin French Cheese for a more pastoral snack stop.
+                  </p>
+                </section>
+
+                <section class="option-card">
+                  <h3>Lighter Monday if southbound traffic already looks heavy</h3>
+                  <p>
+                    Keep Monday active, but cut it to the two simplest Ukiah-nearby stops and head south earlier if
+                    you want more buffer before Santa Clara.
+                  </p>
+                  <ul class="bullet-list">
+                    <li>9:00 am - 9:30 am: Check out and load the car.</li>
+                    <li>9:40 am - 10:50 am: Lake Mendocino. Hotel to lake is about 8 minutes; use this for your main outdoor pause.</li>
+                    <li>11:00 am - 12:30 pm: City of Ten Thousand Buddhas. Lake to campus is about 8 minutes; walk the grounds and have lunch there if it fits.</li>
+                    <li>12:30 pm - 4:05 pm: Drive from City of Ten Thousand Buddhas to 2900 Hearth Pl, Santa Clara. Planning estimate is about 211 minutes.</li>
+                    <li>4:05 pm - 6:30 pm: Buffer at home.</li>
+                    <li>6:30 pm - 7:00 pm: Leave for SJC and arrive around 7:00 pm.</li>
+                  </ul>
+                  <div class="tags">
+                    <span class="tag">Nature</span>
+                    <span class="tag">Monastery</span>
+                    <span class="tag">Return</span>
+                    <span class="tag">Home stop</span>
+                    <span class="tag warn">Earlier southbound start</span>
+                  </div>
+                  <div class="actions-row">
+                    <a
+                      class="link-chip"
+                      href="https://www.google.com/maps/dir/?api=1&amp;origin=1270+Airport+Park+Blvd,+Ukiah,+CA+95482&amp;destination=1701+Airport+Blvd,+San+Jose,+CA+95110&amp;waypoints=1160+Lake+Mendocino+Drive,+Ukiah,+CA+95482%7C4951+Bodhi+Way,+Ukiah,+CA+95482%7C2900+Hearth+Pl,+Santa+Clara,+CA+95051"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Open lighter route</a
+                    >
+                    <a
+                      class="maps-link"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=210+Lakeville+Street,+Petaluma,+CA+94952"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Downtown Petaluma</a
+                    >
+                    <a
+                      class="link-chip"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=7510+Pt.+Reyes-Petaluma+Rd,+Petaluma,+CA+94952"
+                      target="_blank"
+                      rel="noreferrer"
+                      >Marin French Cheese</a
+                    >
+                  </div>
+                  <p class="subtle-line">Still not recommended on Monday: Montgomery Woods, a long winery stop, or another coast detour. If you want one extra break on the way south, Petaluma shopping or Marin French Cheese is a smarter use of time.</p>
+                </section>
+              </div>
+            </article>
+
+            <section id="nearby" class="section-card card">
+              <p class="section-kicker">Closest favorites</p>
+              <h2 class="section-title">Hotel-nearby picks worth keeping in rotation</h2>
+              <p class="section-copy">
+                These are the same hotel-side recommendations from the original plan, organized as quick-reference
+                nearby options.
+              </p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Place</th>
+                      <th>Best for</th>
+                      <th>Suggested time</th>
+                      <th>Keep in mind</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Lake Mendocino</strong></td>
+                      <td>Lake walk, easy hiking, sunset, picnic</td>
+                      <td>1-2 hours</td>
+                      <td>Best soft start or soft landing near the hotel.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>City of Ten Thousand Buddhas</strong></td>
+                      <td>Quiet campus stroll, vegetarian lunch</td>
+                      <td>1-1.5 hours</td>
+                      <td>Dress modestly and avoid bringing meat, alcohol, or strong scents.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Schat's Bakery at Friedman's</strong></td>
+                      <td>Breakfast, coffee, pastries near Airport Park Blvd</td>
+                      <td>20-40 minutes</td>
+                      <td>The practical Sunday bakery backup from your notes.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Parducci Wine Cellars</strong></td>
+                      <td>Relaxed tasting stop</td>
+                      <td>About 1 hour</td>
+                      <td>Best only if the driver is not tasting.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Montgomery Woods</strong></td>
+                      <td>Redwoods, fern forest, short hike</td>
+                      <td>Half day</td>
+                      <td>Worth it if you want nature more than convenience.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Skunk Train, Willits</strong></td>
+                      <td>Ticketed redwood train ride, family-friendly afternoon, small-town wandering</td>
+                      <td>About 2-3 hours or more once you include boarding and depot time</td>
+                      <td>Worth it if you want a real Willits stop: your note says there are 1-hour and 2-hour routes, forest play elements, and a depot area with shops, cafes, and a bookstore. Best as a planned half-day, not a tiny add-on.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="section-card card">
+              <p class="section-kicker">Activity Swaps</p>
+              <h2 class="section-title">Paid experiences worth a real time block</h2>
+              <p class="section-copy">
+                These are not little add-ons. They work best when you intentionally trade away a scenic stop or build
+                a different version of the day around them.
+              </p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Experience</th>
+                      <th>Best for</th>
+                      <th>Suggested time</th>
+                      <th>Keep in mind</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Ricochet Ridge Ranch</strong></td>
+                      <td>Beginner-friendly horseback ride, novelty factor, family activity</td>
+                      <td>About 2-3 hours or more once you include check-in and the ride</td>
+                      <td>Your note says this was a fun and very newcomer-friendly experience with a talkative owner, even on a cloudier day when the scenery was not at peak color. Current official site shows beach rides from $65, says they welcome first-time riders, and recommends closed shoes and long pants. Your note says to book at least a day ahead, which is a smart practical rule for this one.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Skunk Train, Willits</strong></td>
+                      <td>Ticketed redwood train ride, family-friendly afternoon, small-town wandering</td>
+                      <td>About 2-3 hours or more once you include boarding and depot time</td>
+                      <td>Worth it if you want a real Willits stop: your note says there are 1-hour and 2-hour routes, forest play elements, and a depot area with shops, cafes, and a bookstore. Best as a planned half-day, not a tiny add-on.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="section-card card">
+              <p class="section-kicker">Priority guide</p>
+              <h2 class="section-title">What to keep if you need to cut something</h2>
+              <div class="callout-grid">
+                <div class="callout">
+                  <h3>Must-go coast set</h3>
+                  <p>
+                    Keep Mendocino Headlands, Point Cabrillo, Glass Beach or MacKerricher, and Noyo Harbor at the
+                    top of the list.
+                  </p>
+                </div>
+                <div class="callout">
+                  <h3>One hotel-side winner</h3>
+                  <p>Choose at least one of Lake Mendocino or City of Ten Thousand Buddhas so the trip is not all coast driving.</p>
+                </div>
+                <div class="callout">
+                  <h3>If you have a flight on 5/25</h3>
+                  <p>Skip the redwood detour, but keep Monday active with compact Ukiah stops before the return to Santa Clara and SJC.</p>
+                </div>
+                <div class="callout">
+                  <h3>If you want it easy</h3>
+                  <p>Use 5/25 for Lake Mendocino plus City of Ten Thousand Buddhas, then go home and head to SJC later.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="sidebar-stack">
+            <section id="map-routes" class="sidebar-card card">
+              <p class="section-kicker">Map section</p>
+              <h2 class="sidebar-title">Route links and place-by-place map access</h2>
+              <p class="section-copy">
+                Exact live routing still belongs to Google Maps on departure day, but every core stop here now uses an
+                exact address link where one is available, and each day has a route shortcut.
+              </p>
+
+              <div class="map-art">
+                <div class="map-path route-one"></div>
+                <div class="map-path route-two"></div>
+                <div class="map-path route-three"></div>
+                <div class="node ukiah"></div>
+                <div class="node mendo"></div>
+                <div class="node fort"></div>
+                <div class="node redwood"></div>
+                <div class="map-label ukiah">Ukiah hotel base</div>
+                <div class="map-label mendo">Mendocino coast core</div>
+                <div class="map-label fort">Fort Bragg / Noyo</div>
+                <div class="map-label redwood">Montgomery Woods</div>
+              </div>
+
+              <div class="route-cards">
+                <div class="route-card">
+                  <h3>Day 1 route</h3>
+                  <p>2900 Hearth Pl to Shellmound about 79 min, Shellmound to Healdsburg Plaza about 129 min, Healdsburg to Mendocino about 145 min, then Mendocino to Ukiah about 79 min.</p>
+                  <a
+                    href="https://www.google.com/maps/dir/?api=1&amp;origin=2900+Hearth+Pl,+Santa+Clara,+CA+95051&amp;destination=1270+Airport+Park+Blvd,+Ukiah,+CA+95482&amp;waypoints=6251+Shellmound+St,+Emeryville,+CA+94608%7C3300+Powell+Street,+Emeryville,+CA+94608%7C5515+Doyle+Street,+Emeryville,+CA+94608%7CMatheson+Street+and+Healdsburg+Avenue,+Healdsburg,+CA+95448%7C955+Ukiah+Street,+Mendocino,+CA+95460"
+                    target="_blank"
+                    rel="noreferrer"
+                    >Open route</a
+                  >
+                </div>
+                <div class="route-card">
+                  <h3>Day 2 route</h3>
+                  <p>Ukiah to Headlands about 79 min, then short coastal hops north through the main stops to MacKerricher. The separate drive back to Ukiah is about 94 min.</p>
+                  <a
+                    href="https://www.google.com/maps/dir/?api=1&amp;origin=1270+Airport+Park+Blvd,+Ukiah,+CA+95482&amp;destination=24100+MacKerricher+Park+Road,+Fort+Bragg,+CA+95437&amp;waypoints=735+Main+Street,+Mendocino,+CA+95460%7C12301+North+Highway+1,+Mendocino,+CA+95460%7C13800+Point+Cabrillo+Drive,+Mendocino,+CA+95460%7C18220+North+Highway+1,+Fort+Bragg,+CA+95437%7C32096+North+Harbor+Drive,+Fort+Bragg,+CA+95437%7CElm+St+%26+Old+Haul+Rd,+Fort+Bragg,+CA+95437"
+                    target="_blank"
+                    rel="noreferrer"
+                    >Open coast route</a
+                  >
+                  <a
+                    href="https://www.google.com/maps/dir/?api=1&amp;origin=24100+MacKerricher+Park+Road,+Fort+Bragg,+CA+95437&amp;destination=1270+Airport+Park+Blvd,+Ukiah,+CA+95482"
+                    target="_blank"
+                    rel="noreferrer"
+                    >Back to Ukiah</a
+                  >
+                </div>
+                <div class="route-card">
+                  <h3>Day 3 activity route</h3>
+                  <p>Hotel to downtown about 5 min, downtown to Lake Mendocino about 6 min, Lake to City of Ten Thousand Buddhas about 8 min, then about 211 min to 2900 Hearth Pl and about 6 min to SJC.</p>
+                  <a
+                    href="https://www.google.com/maps/dir/?api=1&amp;origin=1270+Airport+Park+Blvd,+Ukiah,+CA+95482&amp;destination=1701+Airport+Blvd,+San+Jose,+CA+95110&amp;waypoints=431+South+Main+Street,+Ukiah,+CA+95482%7C1160+Lake+Mendocino+Drive,+Ukiah,+CA+95482%7C4951+Bodhi+Way,+Ukiah,+CA+95482%7C2900+Hearth+Pl,+Santa+Clara,+CA+95051"
+                    target="_blank"
+                    rel="noreferrer"
+                    >Open route</a
+                  >
+                </div>
+                <div class="route-card">
+                  <h3>Day 3 lighter route</h3>
+                  <p>Hotel to Lake Mendocino about 8 min, Lake to City of Ten Thousand Buddhas about 8 min, then about 211 min to 2900 Hearth Pl and about 6 min to SJC.</p>
+                  <a
+                    href="https://www.google.com/maps/dir/?api=1&amp;origin=1270+Airport+Park+Blvd,+Ukiah,+CA+95482&amp;destination=1701+Airport+Blvd,+San+Jose,+CA+95110&amp;waypoints=1160+Lake+Mendocino+Drive,+Ukiah,+CA+95482%7C4951+Bodhi+Way,+Ukiah,+CA+95482%7C2900+Hearth+Pl,+Santa+Clara,+CA+95051"
+                    target="_blank"
+                    rel="noreferrer"
+                    >Open route</a
+                  >
+                </div>
+              </div>
+
+              <div class="compact-list">
+                <div class="compact-item">
+                  <strong>Day 1 add-ons</strong>
+                  <p>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=6251+Shellmound+St,+Emeryville,+CA+94608" target="_blank" rel="noreferrer">6251 Shellmound St</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=3300+Powell+Street,+Emeryville,+CA+94608" target="_blank" rel="noreferrer">Marina Park</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=5515+Doyle+Street,+Emeryville,+CA+94608" target="_blank" rel="noreferrer">Doyle Street Cafe</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=5800+Shellmound+St,+Emeryville,+CA+94608" target="_blank" rel="noreferrer">Peregrine Cafe</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Matheson+Street+and+Healdsburg+Avenue,+Healdsburg,+CA+95448" target="_blank" rel="noreferrer">Healdsburg Plaza</a>
+                  </p>
+                </div>
+                <div class="compact-item">
+                  <strong>Long-drive relief stops</strong>
+                  <p>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=210+Lakeville+Street,+Petaluma,+CA+94952" target="_blank" rel="noreferrer">Downtown Petaluma</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=7510+Pt.+Reyes-Petaluma+Rd,+Petaluma,+CA+94952" target="_blank" rel="noreferrer">Marin French Cheese</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=14077+Highway+128,+Boonville,+CA+95415" target="_blank" rel="noreferrer">Boonville General Store</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=17700+Boonville+Rd,+Boonville,+CA+95415" target="_blank" rel="noreferrer">Anderson Valley Brewing</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=5601+Highway+128,+Philo,+CA+95466" target="_blank" rel="noreferrer">Navarro Vineyards</a>
+                  </p>
+                </div>
+                <div class="compact-item">
+                  <strong>Core coast places</strong>
+                  <p>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=955+Ukiah+Street,+Mendocino,+CA+95460" target="_blank" rel="noreferrer">Luna Trattoria</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=735+Main+Street,+Mendocino,+CA+95460" target="_blank" rel="noreferrer">Headlands</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=12301+North+Highway+1,+Mendocino,+CA+95460" target="_blank" rel="noreferrer">Russian Gulch</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=13800+Point+Cabrillo+Drive,+Mendocino,+CA+95460" target="_blank" rel="noreferrer">Point Cabrillo</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=18220+North+Highway+1,+Fort+Bragg,+CA+95437" target="_blank" rel="noreferrer">Botanical Gardens</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Elm+St+%26+Old+Haul+Rd,+Fort+Bragg,+CA+95437" target="_blank" rel="noreferrer">Glass Beach</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=24100+MacKerricher+Park+Road,+Fort+Bragg,+CA+95437" target="_blank" rel="noreferrer">MacKerricher</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=North+Harbor+Drive,+Fort+Bragg,+CA+95437" target="_blank" rel="noreferrer">Noyo Harbor</a>
+                  </p>
+                </div>
+                <div class="compact-item">
+                  <strong>Hotel-side places</strong>
+                  <p>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=1160+Lake+Mendocino+Drive,+Ukiah,+CA+95482" target="_blank" rel="noreferrer">Lake Mendocino</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=431+South+Main+Street,+Ukiah,+CA+95482" target="_blank" rel="noreferrer">Grace Hudson Museum</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=4951+Bodhi+Way,+Ukiah,+CA+95482" target="_blank" rel="noreferrer">City of Ten Thousand Buddhas</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=2900+Hearth+Pl,+Santa+Clara,+CA+95051" target="_blank" rel="noreferrer">2900 Hearth Pl</a>,
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=1701+Airport+Blvd,+San+Jose,+CA+95110" target="_blank" rel="noreferrer">SJC</a>
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section class="sidebar-card card">
+              <p class="section-kicker">Fresh checks</p>
+              <h2 class="sidebar-title">Current details folded into the plan</h2>
+              <div class="compact-list">
+                <div class="compact-item">
+                  <strong>Emeryville brunch reality check</strong>
+                  <p>Doyle Street Cafe and Peregrine fit the timeline best. Flores, Honor, and Fogo are real options too, but their later weekend brunch timing works best only if you skip Healdsburg Plaza.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Healdsburg Plaza</strong>
+                  <p>Best Saturday stretch-stop if traffic looks normal. Keep it to about 30 minutes and cut it first if the northbound drive is already running slow.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Luna Trattoria</strong>
+                  <p>Open Tuesday-Sunday. Current official site says reservation times are 5:00 pm, 5:30 pm, 7:00 pm, and 7:30 pm; bar walk-ins begin at 5:00 pm and regular walk-ins start at 8:00 pm.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Point Cabrillo</strong>
+                  <p>Grounds open sunrise to sunset. Museums and gift shop open 11:00 am - 4:00 pm daily.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>The Arch light note</strong>
+                  <p>Your creator note says about 12:30 pm gave the best blue water and easier face light. The current route keeps Headlands earlier for parking; if The Arch is the hero shot, shift that stop later on purpose.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Luna arrival buffer</strong>
+                  <p>Without a reservation, the plan now aims for Mendocino around 4:30 pm. If Luna does not have a quick bar seat or clear path by about 5:10 pm, pivot to a backup dinner spot.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Saturday backup dinner cluster</strong>
+                  <p>Trillium serves dinner 5:00 pm - 8:30 pm and notes some first-come outdoor tables. Cafe Beaujolais serves Wednesday-Saturday dinner 5:00 pm - 9:00 pm and says reservations are highly recommended. Mendocino Cafe is open daily 5:00 pm - 9:00 pm.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Botanical Gardens</strong>
+                  <p>Open 9:00 am - 5:00 pm daily during April-October, which fits your late-May trip well.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Trillium reality check</strong>
+                  <p>Official site says lunch is Friday-Saturday only as of May 2026, so it is not your best Sunday lunch anchor.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Grace Hudson Museum</strong>
+                  <p>Closed Monday and Tuesday, so 5/25 should be downtown-walk focused instead of museum-interior focused.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>City of Ten Thousand Buddhas</strong>
+                  <p>Campus open daily 8:00 am - 6:00 pm. Restaurant open Monday and Thursday-Sunday 11:30 am - 3:00 pm.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>SJC timing</strong>
+                  <p>Using your latest preference, Monday now aims for SJC around 7:00 pm, so the page keeps real Ukiah activities in the plan before the southbound drive.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Princess Seafood</strong>
+                  <p>Restaurant listing confirms a real harbor-view meal stop and notes closure on Tuesday and Wednesday. Verify same-day closing time.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Ricochet Ridge Ranch</strong>
+                  <p>Official FAQ says they love first-time riders and call the 1-hour beach ride a great introduction. Current site shows beach rides from $65 and ages 6+. Your note says it is worth booking at least a day ahead.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Tide pools</strong>
+                  <p>If someone is specifically asking where the tide-pool stop is, treat MacKerricher as the clearest tide-pool add-on already built into Day 2.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Tesla charging note</strong>
+                  <p>Your note says fast charging gets thinner after Santa Rosa on the way toward Fort Bragg. Practical read: top up early and do not build the coast leg around a last-minute charge stop.</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="sidebar-card card">
+              <p class="section-kicker">Why It Is Known</p>
+              <h2 class="sidebar-title">Quick decoder for the named stops</h2>
+              <div class="compact-list">
+                <div class="compact-item">
+                  <strong>Historic Downtown Petaluma</strong>
+                  <p>Not just a random small-town stop. Visit Petaluma says the downtown is listed on the National Register of Historic Places and has some of the best iron-front architecture in the country.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Marin French Cheese Co.</strong>
+                  <p>This is why it is on the list: Marin French Cheese says it was founded in 1865, which makes it the <strong>country's oldest cheese company</strong>.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Boonville General Store</strong>
+                  <p>This is not a random gas-station stop. Visit Mendocino describes it as a seasonal organic breakfast-and-lunch country store with baked goods, local wines, and famous sourdough loaves.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Anderson Valley Brewing</strong>
+                  <p>This is one of the older craft-beer names in the region. AVBC says it was founded in 1987 and grew into a 30-acre Beer Park with a taproom, lawn, and disc golf.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Navarro Vineyards</strong>
+                  <p>Navarro is here because it is a longtime Anderson Valley family winery. The winery says the family has been growing grapes and making wine there since 1974.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Ricochet Ridge Ranch</strong>
+                  <p>This is the beginner-friendly horseback option on the coast. The ranch says it offers beach, coastal-trail, and redwood rides, and its FAQ explicitly says first-time riders are welcome.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Skunk Train</strong>
+                  <p>This one matters because it is not just transport. It is a ticketed redwood-forest rail experience, and your note makes clear it works best as a family-friendly half-day with depot-town browsing around it.</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="sidebar-card card">
+              <p class="section-kicker">Food Guide</p>
+              <h2 class="sidebar-title">Simple restaurant intros and what to order</h2>
+              <div class="compact-list">
+                <div class="compact-item">
+                  <strong>Doyle Street Cafe</strong>
+                  <p>Classic long-running Emeryville brunch cafe. Best all-around Saturday order set:
+                  Miguel Moraga omelette, Doyle Street omelette, or pancakes / French toast if the group wants one sweet plate on the table.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Peregrine Cafe</strong>
+                  <p>Fastest Emeryville fallback and the easiest stop to keep the road schedule intact. Go here for beignets, poutine, and a quick coffee-and-brunch reset rather than a long sit-down.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Flores, Honor, and Fogo</strong>
+                  <p>These are the fuller late-brunch backups if you decide to skip Healdsburg. Flores is the move for quesabirria or squash-blossom quesadilla. Honor is the polished comfort-brunch room for lemon ricotta beignets, eggs benedict, or chicken and waffles. Fogo is the big-meal option for Market Table, feijoada, omelets, waffles, and fire-roasted meats.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Luna Trattoria</strong>
+                  <p>Northern Italian, family-recipe, handmade-pasta dinner room. If the walk-in plan works, lean into spaghetti carbonara, tortelli al funghi porcini, cappellacci alla zucca, cioppino, then cannoli or crema romagnola.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Trillium and Cafe Beaujolais</strong>
+                  <p>Trillium is the refined local-ingredient backup for Point Reyes blue cheese salad, vegetable gnocchi, or grilled local black cod. Cafe Beaujolais is the more seasonal French-Californian pivot; recent official menus highlighted pan-seared halibut, wild Mendocino mushroom gnocchi, and slow-braised pork cheek risotto.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Mendocino Cafe and Fog Eater</strong>
+                  <p>Mendocino Cafe is the easiest village fallback and the best place to keep everyone fed without overthinking it: award-winning clam chowder, crab cake sandwich, blackened rockfish sandwich, or steamed clams and mussels. Fog Eater is the more distinctive vegetarian / vegan choice, with corn bread French toast as the clearest brunch pick.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Princess Seafood</strong>
+                  <p>Harbor-view seafood stop tied directly to Princess's own boat-and-market supply. At the restaurant, let the specials board drive the order. If the market &amp; deli becomes the easier stop, official tourism copy specifically points to grilled oysters, chowder, and crab rolls.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Schat's Bakery at Friedman's</strong>
+                  <p>Practical Ukiah breakfast backup rather than a destination meal. Use it for coffee, pastries, and bread when you want a fast hotel-nearby start without another sit-down stop.</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="sidebar-card card">
+              <p class="section-kicker">Parking</p>
+              <h2 class="sidebar-title">Where to leave the car at each main stop</h2>
+              <div class="compact-list">
+                <div class="compact-item">
+                  <strong>Holiday Inn Ukiah</strong>
+                  <p>IHG currently lists complimentary daily self-parking with in/out privileges for registered guests, plus 8 EV charging spaces and 5 wheelchair-accessible spaces. This is the easy parking stop of the trip.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Emeryville Shellmound and brunch cluster</strong>
+                  <p>Bay Street says it has about 1,900 spaces across three decks plus on-street parking, and the system is gateless paid parking. Marina Park is easier: the City explicitly lists parking-lot access. For Doyle Street Cafe and Peregrine, I did not find a restaurant-specific parking policy, so the practical move is to use nearby street parking or the larger Shellmound / Bay Street parking supply and keep the car moves short.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Healdsburg Plaza</strong>
+                  <p>The City says there are free City-owned parking lots downtown and free street parking with time limits. Read the posted signs carefully and treat this as a short stretch stop, not a long parked block.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Mendocino village dinner cluster</strong>
+                  <p>MendoParks notes that street parking near the Ford House is first-come, first-served. Practical read: park once in the village, then walk to Luna, Trillium, Cafe Beaujolais, or Mendocino Cafe instead of re-parking between restaurants. The park-once part is an inference from the village layout and the official Ford House parking note.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Mendocino Headlands and Ford House</strong>
+                  <p>The park surrounds the town, and the Ford House visitor center sits on Main Street. Street parking near Ford House is first-come, first-served, and MendoParks notes that restrooms and water are available next to the Ford House.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Russian Gulch State Park</strong>
+                  <p>California State Parks currently lists a $10 vehicle day-use fee. Use the main entrance off Brest Road / Point Cabrillo Road, and note that accessible parking is available at the Fern Canyon trailhead.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Point Cabrillo Light Station</strong>
+                  <p>Official visitor guidance says to use the paved parking area at the gate on Point Cabrillo Drive. From there it is about a half-mile walk to the lighthouse. Accessible parking is available near the residences, and there is no general parking around the lighthouse itself.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Mendocino Coast Botanical Gardens</strong>
+                  <p>The Gardens says parking is free but limited. Overflow for RVs and oversized vehicles is south of the main entrance off Ocean Drive. They also note there are no EV chargers onsite.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Noyo Harbor and Princess Seafood</strong>
+                  <p>Noyo Harbor is a working waterfront, not a big polished resort lot. Harbor sources confirm parking exists in the district, but I did not find a restaurant-specific official parking note for Princess Seafood, so treat this as harbor-side practical parking and do not assume a huge dedicated lot. That last part is a cautious inference.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Glass Beach</strong>
+                  <p>The City of Fort Bragg says Noyo Headlands Park has two large parking lots, one accessed from Elm Street and one from Cypress Avenue. For your route, the Elm Street lot is the cleanest target and matches the Glass Beach access point already in the plan.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>MacKerricher State Park</strong>
+                  <p>California State Parks currently lists an $8 vehicle day-use fee. For a quick stop, the best parking targets are the park entrance / visitor center area or Laguna Point, where accessible parking, picnic areas, and restrooms are specifically documented. Ward Avenue parking is also available for one section of the Haul Road if you ever skip the main entrance.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Grace Hudson Museum and downtown Ukiah</strong>
+                  <p>The museum directions say the driveway to 431 South Main leads to the museum behind the Sun House. The City of Ukiah separately notes that downtown uses a mix of free, timed, and paid parking, so if you only do the Monday walk block, keep it short and read the curb signs.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Lake Mendocino</strong>
+                  <p>For the easiest Monday scenic stop, Pomo A is the cleaner target because it has direct lake access and easy access to the Shakota Trail, but the Corps notes there is no easy vehicle drop-off to the shelters and it is not recommended for large trailers or motorhomes. If you specifically want the Pomo Cultural Center, the official directions say to turn at Pomo B and park in the first lot on the right.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>City of Ten Thousand Buddhas</strong>
+                  <p>The official directions give the front-gate approach from Talmage Road, and the published campus map shows a parking lot just inside the front-gate / bookstore side of campus. I am treating that as the visitor parking target. That parking-lot read is an inference from the official campus map. CTTB regulations also note that overnight parking is restricted in certain areas.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>SJC</strong>
+                  <p>SJC says curbside is only for active loading or unloading, with no waiting or unattended vehicles. There is also a free cell-phone waiting area for 30 minutes, and hourly parking is available in Lots 2, 4, and 5 at $4 per 30 minutes and Lot 3 at $5 per 30 minutes.</p>
+                </div>
+              </div>
+            </section>
+
+            <section id="prep" class="sidebar-card card">
+              <p class="section-kicker">Preparation checklist</p>
+              <h2 class="sidebar-title">Pack for layers, photos, and flexible lunch timing</h2>
+              <ul class="bullet-list">
+                <li>Recheck weather and road conditions 48 hours before departure.</li>
+                <li>Use 6251 Shellmound St as the Emeryville anchor and decide before the trip whether you want the faster Peregrine plan or the fuller Doyle Street Cafe plan.</li>
+                <li>If you want to keep Healdsburg Plaza, finish brunch and leave Emeryville by about 11:00 am.</li>
+                <li>If Luna is still your first choice without a reservation, aim to park in Mendocino by about 4:30 pm and use about 5:10 pm as the pivot time to a backup restaurant.</li>
+                <li>If you want dinner certainty, try to lock a Trillium or Cafe Beaujolais backup before leaving the Bay Area.</li>
+                <li>Save the parking section before departure, especially the Mendocino village, Russian Gulch, Point Cabrillo, Glass Beach, and SJC notes.</li>
+                <li>Tesla note: charge up before leaving the Santa Rosa area instead of assuming you will find a convenient fast charger closer to Fort Bragg.</li>
+                <li>Start Day 2 early because coast parking and restaurant waits jump on holiday weekends.</li>
+                <li>For Monday, treat about 7:00 pm as your SJC arrival target and keep the daytime stops local to Ukiah.</li>
+                <li>Do not put Montgomery Woods, wine tasting, or another coast detour into the Monday plan.</li>
+                <li>Bring a windbreaker, light sweater, and comfortable shoes for bluffs and lighthouse walking.</li>
+                <li>Carry water, snacks, and a phone charger so optional cuts feel easy rather than stressful.</li>
+                <li>Bring sunglasses and sunscreen even if the inland start is cool.</li>
+                <li>Keep a picnic blanket or car seat wrap handy for Lake Mendocino or a scenic pull-off.</li>
+                <li>If southbound traffic is already stacking up on Monday, cut Lake Mendocino first and head south earlier.</li>
+              </ul>
+            </section>
+
+            <section class="sidebar-card card">
+              <p class="section-kicker">Reservation / confirmation</p>
+              <h2 class="sidebar-title">What is confirmed versus what still needs a quick check</h2>
+              <div class="compact-list">
+                <div class="compact-item">
+                  <strong>Hotel: confirmed</strong>
+                  <p>Holiday Inn Express &amp; Suites Ukiah, May 23-25, 2026. Check-in 3:00 pm. Check-out 11:00 am.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Monday flight: fixed</strong>
+                  <p>7:00 pm airport-arrival target at SJC. This page now uses your later Monday timing and still includes the return to 2900 Hearth Pl, Santa Clara first.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Saturday dinner: not locked</strong>
+                  <p>No confirmed Luna reservation right now. First-choice plan is Luna at 955 Ukiah St, but the practical version is to reach town around 4:30 pm, try Luna first, and pivot fast if the walk-in situation is not working.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Saturday backup dinner cluster</strong>
+                  <p>Best same-village backups: Trillium, Cafe Beaujolais, and Mendocino Cafe. This page now treats them as real operational backups, not afterthoughts.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Saturday brunch: researched shortlist</strong>
+                  <p>Best fit: Doyle Street Cafe. Fastest backup: Peregrine Cafe. If you want a later or heavier meal and are willing to cut Healdsburg Plaza, use Flores, Honor, or Fogo at Bay Street.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Sunday village lunch: confirm day-of</strong>
+                  <p>Do not assume Trillium lunch on Sunday. Use Mendocino Cafe, Fog Eater brunch, or another village cafe if needed.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Princess Seafood: confirm same-day hours</strong>
+                  <p>Keep it in the plan, but verify whether you are targeting a late lunch or early dinner window.</p>
+                </div>
+                <div class="compact-item">
+                  <strong>Botanical Gardens: optional</strong>
+                  <p>No need to commit before the trip. Use it as the cleanest quality add-on if the coast day is moving smoothly.</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="sidebar-card card">
+              <p class="section-kicker">Notes and reminders</p>
+              <h2 class="sidebar-title">Small details that save the trip from friction</h2>
+              <ul class="bullet-list">
+                <li>Do not collect sea glass at Glass Beach.</li>
+                <li>Lake Mendocino is still a good Ukiah-nearby option, but it is no longer a fixed Saturday stop now that Mendocino dinner timing anchors the evening.</li>
+                <li>Without a Luna reservation, arriving in town early matters more than squeezing in one extra scenic stop.</li>
+                <li>The walk from Point Cabrillo parking to the lighthouse is about half a mile.</li>
+                <li>Mountain roads back to Ukiah are better before full dark if you are tired.</li>
+                <li>At City of Ten Thousand Buddhas, wear modest clothing and avoid strong scents, alcohol, and meat.</li>
+                <li>Keep one optional stop truly optional so the day still feels premium instead of rushed.</li>
+                <li>If the coast is foggier than expected, the botanical-garden hour becomes easier to cut than Point Cabrillo or the Headlands.</li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+
+        <section class="section-card card">
+          <p class="section-kicker">Planning references</p>
+          <h2 class="section-title">Official and primary links used while sharpening the itinerary</h2>
+          <p class="section-copy">
+            These are the current places, hours, menu, and parking checks that informed the updated routing,
+            food notes, and checkout-day logic.
+          </p>
+          <div class="reference-list">
+            <a href="https://www.emeryville.org/Government/About-Emeryville/History/Indigenous-People/Shellmound-Introduction" target="_blank" rel="noreferrer">Emeryville Shellmound history</a>
+            <a href="https://baystreetemeryville.com/about-us/" target="_blank" rel="noreferrer">Bay Street Emeryville</a>
+            <a href="https://baystreetemeryville.com/parking/" target="_blank" rel="noreferrer">Bay Street parking</a>
+            <a href="https://www.emeryville.org/Recreation/City-Parks/Marina-Park?lang_update=639134653377366205" target="_blank" rel="noreferrer">Emeryville Marina Park</a>
+            <a href="https://www.doylestreetcafe.com/" target="_blank" rel="noreferrer">Doyle Street Cafe</a>
+            <a href="https://www.doylestreetcafe.com/menu.html" target="_blank" rel="noreferrer">Doyle Street Cafe menu</a>
+            <a href="https://peregrinecafe.com/" target="_blank" rel="noreferrer">Peregrine Cafe</a>
+            <a href="https://www.floressf.com/location/emeryville/" target="_blank" rel="noreferrer">Flores Emeryville</a>
+            <a href="https://www.floressf.com/emeryville-menus/" target="_blank" rel="noreferrer">Flores Emeryville menus</a>
+            <a href="https://www.honoremeryville.com/" target="_blank" rel="noreferrer">Honor Emeryville</a>
+            <a href="https://www.honoremeryville.com/brunch" target="_blank" rel="noreferrer">Honor Emeryville brunch menu</a>
+            <a href="https://fogodechao.com/location/emeryville/" target="_blank" rel="noreferrer">Fogo de Chao Emeryville</a>
+            <a href="https://fogodechao.com/weekend-brunch/" target="_blank" rel="noreferrer">Fogo de Chao weekend brunch</a>
+            <a href="https://healdsburg.gov/facilities/facility/details/Healdsburg-Plaza-12" target="_blank" rel="noreferrer">Healdsburg Plaza</a>
+            <a href="https://healdsburg.gov/1379/Parking" target="_blank" rel="noreferrer">Healdsburg parking</a>
+            <a href="https://www.sonomacounty.com/cities/healdsburg/" target="_blank" rel="noreferrer">Sonoma County Tourism: Healdsburg</a>
+            <a href="https://www.visitpetaluma.com/shopping/" target="_blank" rel="noreferrer">Visit Petaluma shopping</a>
+            <a href="https://www.visitpetaluma.com/contact-petaluma-visitors-center/" target="_blank" rel="noreferrer">Petaluma Visitors Center</a>
+            <a href="https://marinfrenchcheese.com/visit-us/" target="_blank" rel="noreferrer">Marin French Cheese Co.</a>
+            <a href="https://www.visitmendocino.com/listing/boonville-general-store/" target="_blank" rel="noreferrer">Boonville General Store</a>
+            <a href="https://avbc.com/visit/" target="_blank" rel="noreferrer">Anderson Valley Brewing Company</a>
+            <a href="https://www.visitmendocino.com/listing/navarro-vineyards/" target="_blank" rel="noreferrer">Navarro Vineyards</a>
+            <a href="https://www.visitmendocino.com/listing/mariposa-market/" target="_blank" rel="noreferrer">Mariposa Market</a>
+            <a href="https://www.visitmendocino.com/listing/skunk-train-willits/" target="_blank" rel="noreferrer">Skunk Train - Willits</a>
+            <a href="https://mendoparks.org/events/ford-house-museum/" target="_blank" rel="noreferrer">Ford House parking note</a>
+            <a href="https://www.parks.ca.gov/mendocinoheadlands" target="_blank" rel="noreferrer">Mendocino Headlands State Park</a>
+            <a href="https://pointcabrillo.org/visit/" target="_blank" rel="noreferrer">Point Cabrillo Light Station</a>
+            <a href="https://www.parks.ca.gov/?page_id=432" target="_blank" rel="noreferrer">Russian Gulch State Park</a>
+            <a href="https://www.parks.ca.gov/?page_id=436" target="_blank" rel="noreferrer">MacKerricher State Park</a>
+            <a href="https://www.gardenbythesea.org/" target="_blank" rel="noreferrer">Mendocino Coast Botanical Gardens</a>
+            <a href="https://www.lunatrattoria.com/" target="_blank" rel="noreferrer">Luna Trattoria</a>
+            <a href="https://www.lunatrattoria.com/menu" target="_blank" rel="noreferrer">Luna Trattoria menu</a>
+            <a href="https://www.lunatrattoria.com/faqs" target="_blank" rel="noreferrer">Luna Trattoria FAQs</a>
+            <a href="https://www.cafebeaujolais.com/home" target="_blank" rel="noreferrer">Cafe Beaujolais home and current menus</a>
+            <a href="https://www.cafebeaujolais.com/menus?menu=the-waiting-room" target="_blank" rel="noreferrer">Cafe Beaujolais Waiting Room menu</a>
+            <a href="https://www.cafebeaujolais.com/contact-us" target="_blank" rel="noreferrer">Cafe Beaujolais hours and contact</a>
+            <a href="https://www.cafebeaujolais.com/reservations-1" target="_blank" rel="noreferrer">Cafe Beaujolais reservations</a>
+            <a href="https://www.trilliummendocino.com/restaurant/menus/" target="_blank" rel="noreferrer">Trillium menus</a>
+            <a href="https://www.trilliummendocino.com/restaurant/" target="_blank" rel="noreferrer">Trillium Cafe</a>
+            <a href="https://www.mendocinocafe.com/lunch.pdf" target="_blank" rel="noreferrer">Mendocino Cafe lunch menu</a>
+            <a href="https://www.mendocinocafe.com/dinner.pdf" target="_blank" rel="noreferrer">Mendocino Cafe dinner menu</a>
+            <a href="https://www.mendocinocafe.com/contact.html" target="_blank" rel="noreferrer">Mendocino Cafe contact and hours</a>
+            <a href="https://fogeatercafe.com/brunch-menu" target="_blank" rel="noreferrer">Fog Eater brunch menu</a>
+            <a href="https://fogeatercafe.com/" target="_blank" rel="noreferrer">Fog Eater Cafe</a>
+            <a href="https://www.gracehudsonmuseum.org/" target="_blank" rel="noreferrer">Grace Hudson Museum</a>
+            <a href="https://www.ukiahcity.com/DocumentCenter/View/9393/Active-Transportation-Parking-Improvement-Plan_FINAL_DRAFT_20231109" target="_blank" rel="noreferrer">Ukiah parking plan</a>
+            <a href="https://cttbusa.org/visit_cttb/cttb.asp" target="_blank" rel="noreferrer">City of Ten Thousand Buddhas visitor information</a>
+            <a href="https://www.cttbusa.org/cttb/map.asp" target="_blank" rel="noreferrer">City of Ten Thousand Buddhas campus map</a>
+            <a href="https://www.visitmendocino.com/listing/princess-seafood/" target="_blank" rel="noreferrer">Princess Seafood restaurant listing</a>
+            <a href="https://www.visitmendocino.com/listing/princess-seafood-market-and-deli/" target="_blank" rel="noreferrer">Princess Seafood market and deli listing</a>
+            <a href="https://horse-vacation.com/" target="_blank" rel="noreferrer">Ricochet Ridge Ranch</a>
+            <a href="https://horse-vacation.com/faq/" target="_blank" rel="noreferrer">Ricochet Ridge Ranch FAQ</a>
+            <a href="https://www.visitmendocino.com/listing/ricochet-ridge-ranch/" target="_blank" rel="noreferrer">Ricochet Ridge Ranch listing</a>
+            <a href="https://www.noyoharbordistrict.org/marina/" target="_blank" rel="noreferrer">Noyo Harbor Marina</a>
+            <a href="https://www.visitmendocino.com/listing/parducci-wine-cellars/" target="_blank" rel="noreferrer">Parducci Wine Cellars</a>
+            <a href="https://www.spn.usace.army.mil/Missions/Recreation/Lake-Mendocino/Trails/" target="_blank" rel="noreferrer">Lake Mendocino trails</a>
+            <a href="https://www.spn.usace.army.mil/Missions/Recreation/Lake-Mendocino/Pomo-Cultural-Center/" target="_blank" rel="noreferrer">Lake Mendocino Pomo Cultural Center</a>
+            <a href="https://www.flysanjose.com/parking-transportation/cell-phone-waiting-area" target="_blank" rel="noreferrer">SJC cell phone waiting area</a>
+            <a href="https://www.flysanjose.com/parking-transportation/parking-rates" target="_blank" rel="noreferrer">SJC parking rates</a>
+            <a href="https://www.flysanjose.com/parking-transportation/picking-up-and-dropping-off" target="_blank" rel="noreferrer">SJC curbside pickup and drop-off</a>
+            <a href="https://fortbragg.com/explore/noyo-headlands-park/" target="_blank" rel="noreferrer">Noyo Headlands Park parking</a>
+          </div>
+          <p class="footer-note">
+            All drive times on this page are planning estimates. Check Google Maps and QuickMap on departure day.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const printButton = document.getElementById("print-button");
+      if (printButton) {
+        printButton.addEventListener("click", () => window.print());
+      }
+    </script>
+  </body>
+</html>
